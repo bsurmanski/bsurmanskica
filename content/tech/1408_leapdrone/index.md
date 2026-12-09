@@ -42,11 +42,10 @@ I set up the following to control the drone:
 - Right hand controls the height and yaw. The height is controlled by raising the right hand higher or lower relative to the left hand.
 
 - The yaw is controlled by moving the right hand forward or backward relative to the left hand.
-   
 
-  | ![img](hand_control.png)]     |
-  | ------------------------------------------------------------ |
-  | Diagram showing the controls used for the drone.  A leap motion would detect hand movements and convert them to commands for the drone. |
+| ![Diagram showing the controls used for the drone](hand_control.png) |
+| ------------------------------------------------------------ |
+| Diagram showing the controls used for the drone.  A leap motion would detect hand movements and convert them to commands for the drone. |
 
 ## The Experience
 
@@ -54,5 +53,5 @@ Controlling the drone was surprisingly difficult. One would think that controlli
 
 ## Code and Credits
 
-Code is available on my [GitHub account](http://www.github.com/bsurmanski/leapDrone).
- Credits to [Robert Wood](http://github.com/Doowybbob), and [Brandon Surmanski](http://github.com/bsurmanski) (me).
+Code is available on my [GitHub account](https://github.com/bsurmanski/leapDrone).
+ Credits to [Robert Wood](https://github.com/Doowybbob), and [Brandon Surmanski](https://github.com/bsurmanski) (me).

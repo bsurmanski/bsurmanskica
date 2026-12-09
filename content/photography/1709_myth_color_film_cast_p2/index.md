@@ -7,7 +7,7 @@ tags:
 category: photography
 publish: "true"
 ---
-*If you would like to know the procedure used to get these results, see  [part 1 (Procedure)](../1709_myth_color_film_cast_p1/index).*
+*If you would like to know the procedure used to get these results, see [part 1 (Procedure)](../1709_myth_color_film_cast_p1/).*
 
 ## Reintroduction
 

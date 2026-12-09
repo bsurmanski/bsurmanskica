@@ -1,0 +1,115 @@
+<style>
+  /* Social buttons dark-mode contrast */
+  [data-theme="dark"] .social-btn {
+    color: var(--dark-fg);
+    border-color: var(--dark-surface-active);
+  }
+  [data-theme="dark"] .social-btn:hover,
+  [data-theme="dark"] .social-btn:focus {
+    background-color: var(--dark-surface);
+    border-color: var(--dark-accent);
+    color: var(--dark-fg);
+  }
+
+  /* Game archive cards & controls (light + dark mode) */
+  .game-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    color: #212529;
+  }
+  .game-boxart {
+    position: relative;
+    height: 260px;
+    background: #1a1a1a;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .game-boxart img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .game-boxart-missing {
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+  .game-system-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(20, 20, 20, 0.85);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  .game-rating {
+    color: #d98200;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .game-unrated {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+  .game-meta {
+    font-size: 0.88rem;
+    color: #555;
+    margin-bottom: 0.25rem;
+  }
+  .game-notes {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #333;
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+  }
+  .game-cheats {
+    background-color: #fff5f5;
+    border-top: 1px solid #fed7d7;
+    color: #c53030;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  [data-theme="dark"] .game-card {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-surface);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .game-rating {
+    color: #f6b93b;
+  }
+  [data-theme="dark"] .game-unrated,
+  [data-theme="dark"] .game-meta {
+    color: var(--dark-muted);
+  }
+  [data-theme="dark"] .game-notes {
+    color: #e2e2e2;
+  }
+  [data-theme="dark"] .game-cheats {
+    background-color: #3b1c1c;
+    border-top-color: #5c2b2b;
+    color: #feb2b2;
+  }
+  [data-theme="dark"] .game-filter-control {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-surface);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .game-filter-control::placeholder {
+    color: var(--dark-muted);
+  }
+</style>

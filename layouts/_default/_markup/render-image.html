@@ -1,24 +1,31 @@
-{{- $dest := .Destination -}}
-{{- $dest = strings.TrimPrefix "./" $dest -}}
+{{- $dest := strings.TrimPrefix "./" .Destination -}}
 {{- $image := .Page.Resources.GetMatch $dest -}}
-{{- if $image -}}
-  {{- /* Image is a Page Resource (Bundle) */ -}}
-  <a href="{{ $image.RelPermalink }}" 
-     data-pswp-width="{{ $image.Width }}" 
-     data-pswp-height="{{ $image.Height }}"
-     class="pswp-gallery"
-     data-gallery="{{ .Page.File.ContentBaseName }}">
-    <img src="{{ $image.RelPermalink }}" 
-         alt="{{ .Text }}" 
-         {{ with .Title }}title="{{ . }}"{{ end }} />
-  </a>
-{{- else -}}
-  {{- /* Image is in static/ or is an external URL */ -}}
-  <a href="{{ .Destination | safeURL }}" 
-     class="pswp-gallery"
-     data-gallery="external">
-    <img src="{{ .Destination | safeURL }}" 
-         alt="{{ .Text }}" 
-         {{ with .Title }}title="{{ . }}"{{ end }} />
-  </a>
-{{- end -}}
+<figure class="text-center my-2">
+  {{- if $image -}}
+    {{- /* Image is a Page Resource (Bundle) */ -}}
+    <a href="{{ $image.RelPermalink }}"
+       data-size="{{ $image.Width }}x{{ $image.Height }}">
+      <img src="{{ $image.RelPermalink }}"
+           alt="{{ .Text }}"
+           width="{{ $image.Width }}"
+           height="{{ $image.Height }}"
+           loading="lazy"
+           decoding="async"
+           class="img-fluid"
+           {{ with .Title }}title="{{ . }}"{{ end }} />
+    </a>
+  {{- else -}}
+    {{- /* Image is in static/ or is an external URL */ -}}
+    <a href="{{ .Destination | safeURL }}">
+      <img src="{{ .Destination | safeURL }}"
+           alt="{{ .Text }}"
+           loading="lazy"
+           decoding="async"
+           class="img-fluid"
+           {{ with .Title }}title="{{ . }}"{{ end }} />
+    </a>
+  {{- end -}}
+  {{- with .Title -}}
+    <figcaption>{{ . }}</figcaption>
+  {{- end -}}
+</figure>

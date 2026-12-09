@@ -8,7 +8,7 @@ category: photography
 publish: "true"
 ---
 
-*If you aren't interested in the procedure and just want to see the results, skip to [part 2 (Results)](../1709_myth_color_film_cast_p2/index).*
+*If you aren't interested in the procedure and just want to see the results, skip to [part 2 (Results)](../1709_myth_color_film_cast_p2/).*
 
 ## Introduction
 
@@ -96,15 +96,15 @@ I did the following for each development cycle:
 - prewash film by pouring water (of set temperature, from the  water-bath) into development tank and lightly agitating for one minute.  The water was then poured out
 - pour in developer. agitation was done according to the Arista  instructions unless otherwise specified in the results. After an elapsed time (dependent on results), the developer was poured back into the  bottle for reuse
 - pour in the blix. There was no rinse between developer and blix, as  per the instructions. Agitation and elapsed time was as specified in the instructions unless otherwise specified. The blix was poured back into  the bottle for reuse
-- rinse the film. This was done 
+- rinse the film
 - the film was hung up to dry on film hooks
 
 
-| ![img](_DSC0025.jpeg)   |
+| ![Two independently developed film slices drying on film clips](_DSC0025.jpeg) |
 | :----------------------------------------------------------: |
 | Two independently developed film slices drying on film clips. Here you can  see the frames aren't aligned on the slices, but it doesn't matter since they are long enough for two frames |
 
 - The film was scanned using a Epson v550 scanner. Auto-exposure was  turned on, but otherwise no other color correction was used. I believe  the 'auto-exposure' option works on a per-channel basis. This isn't  entirely unrealistic since if you are creating an analog print using an  enlarger, the light channels can similarly be adjusted independently.
 
 
-***Next, check out [part 2 (Results)](../1709_myth_color_film_cast_p2/index).\***
+***Next, check out [part 2 (Results)](../1709_myth_color_film_cast_p2/).***

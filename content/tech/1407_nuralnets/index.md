@@ -1,5 +1,5 @@
 ---
-title: Nural Networks - Like Custom Virtual Computers
+title: Neural Networks - Like Custom Virtual Computers
 date: 2014-07-10
 tags:
   - ai
@@ -10,7 +10,7 @@ category: tech
 
 ### Trained for a specific task, Neural Networks are like specialized virtual computers
 
-I've been thinking about neural networks quite a bit lately. I recently read an article  ([this one](https://www.blogger.com/#) actually) that did an excellent job at explaining exactly how neural networks work, and went on to give an example of optical character recognition (OCR) using a neural network.
+I've been thinking about neural networks quite a bit lately. I recently read an article that did an excellent job at explaining exactly how neural networks work, and went on to give an example of optical character recognition (OCR) using a neural network.
 
 
  Neural Networks really aren't as complicated as I previously thought. There are a few different types of digital neurons used in neural networks. The most popular being perceptrons, and sigmoid neurons. The idea behind perceptrons is that the perceptron can have any number of weighted inputs, and has a single output which acts like a step function dependant on the weighted sum of the inputs.
@@ -33,7 +33,7 @@ If you're familiar with computers and boolean logic, you might recognize the fun
 
 
 
-| <img src="intro-to-neural-networks-scikit-learn-3-611497005.png"  /> |
+| ![A simple neural network with 3 inputs and two outputs](intro-to-neural-networks-scikit-learn-3-611497005.png) |
 | ------------------------------------------------------------ |
 | A simple neural network with 3 inputs and two outputs.   A trainer program would strengthen or weaken the connections  between nodes to closer approximate the target function. |
 

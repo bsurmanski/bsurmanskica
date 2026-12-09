@@ -3,15 +3,28 @@
 {{- $url := .Get "url" -}}
 
 {{- if not $url -}}
-  {{- if eq $icon "github" }}{{ $url = printf "https://github.com/%s" site.Params.author.github }}
-  {{- else if eq $icon "linkedin" }}{{ $url = printf "https://linkedin.com/%s" site.Params.author.linkedin }}
-  {{- else if eq $icon "instagram" }}{{ $url = printf "https://instagram.com/%s" site.Params.author.instagram }}
-  {{- else if eq $icon "500px" }}{{ $url = printf "https://500px.com/%s" (index site.Params.author "500px") }}
-  {{- else if eq $icon "itch-io" }}{{ $url = printf "https://%s.itch.io" site.Params.author.itchio }}
+  {{- $val := "" -}}
+  {{- if eq $icon "github" -}}
+    {{- $val = site.Params.author.github -}}
+    {{- if $val }}{{ $url = cond (or (hasPrefix $val "http://") (hasPrefix $val "https://")) $val (printf "https://github.com/%s" $val) }}{{ end -}}
+  {{- else if eq $icon "linkedin" -}}
+    {{- $val = site.Params.author.linkedin -}}
+    {{- if $val }}{{ $url = cond (or (hasPrefix $val "http://") (hasPrefix $val "https://")) $val (printf "https://linkedin.com/%s" $val) }}{{ end -}}
+  {{- else if eq $icon "instagram" -}}
+    {{- $val = site.Params.author.instagram -}}
+    {{- if $val }}{{ $url = cond (or (hasPrefix $val "http://") (hasPrefix $val "https://")) $val (printf "https://instagram.com/%s" $val) }}{{ end -}}
+  {{- else if eq $icon "500px" -}}
+    {{- $val = index site.Params.author "500px" -}}
+    {{- if $val }}{{ $url = cond (or (hasPrefix $val "http://") (hasPrefix $val "https://")) $val (printf "https://500px.com/%s" $val) }}{{ end -}}
+  {{- else if eq $icon "itch-io" -}}
+    {{- $val = site.Params.author.itchio -}}
+    {{- if $val }}{{ $url = cond (or (hasPrefix $val "http://") (hasPrefix $val "https://")) $val (printf "https://%s.itch.io" $val) }}{{ end -}}
   {{- end -}}
 {{- end -}}
 
-<a href="{{ $url | safeURL }}" class="btn btn-default" target="_blank" rel="noopener" style="margin: 5px 5px 5px 0;">
-  {{ with $icon }}<i class="fab fa-{{ . }}"></i> {{ end }}
+{{- with $url -}}
+<a href="{{ . | safeURL }}" class="btn btn-outline-secondary social-btn me-2 mb-2" target="_blank" rel="noopener noreferrer">
+  {{- with $icon }}<i class="fab fa-{{ . }} me-1" aria-hidden="true"></i>{{ end -}}
   {{ $text }}
 </a>
+{{- end -}}

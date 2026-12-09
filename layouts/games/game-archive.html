@@ -1,17 +1,126 @@
 {{ define "main" }}
-<div class="container" style="padding-top: 20px;">
-    <div class="row">
-        <div class="col-lg-12">
-            <h2>{{ .Title }}</h2>
-            <p>{{ .Description }}</p>
-            <hr>
-        </div>
-    </div>
+{{- $games := hugo.Data.games -}}
+{{- $systems := slice -}}
+{{- range $games -}}
+  {{- if and .system (not (in $systems .system)) -}}
+    {{- $systems = $systems | append .system -}}
+  {{- end -}}
+{{- end -}}
+{{- $systems = sort $systems -}}
 
-    <div class="row">
-        {{ range .Site.Data.games }}
-            {{ partial "game-card.html" . }}
-        {{ end }}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row">
+    <div class="col-lg-12">
+      {{ with .Description }}
+      <p class="lead mb-3">{{ . }}</p>
+      {{ end }}
+      {{ with .Content }}
+      <div class="mb-3">{{ . }}</div>
+      {{ end }}
+
+      <div class="row g-2 align-items-center mb-4">
+        <div class="col-md-5">
+          <input type="search" id="game-search" class="form-control game-filter-control" placeholder="Search title or notes..." aria-label="Search games">
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <select id="game-system-filter" class="form-select game-filter-control" aria-label="Filter by system">
+            <option value="">All Systems ({{ len $systems }})</option>
+            {{- range $systems }}
+            <option value="{{ . }}">{{ . }}</option>
+            {{- end }}
+          </select>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <select id="game-sort" class="form-select game-filter-control" aria-label="Sort games">
+            <option value="date-desc">Newest Completed</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="title-asc">Title (A–Z)</option>
+            <option value="default">Original Order</option>
+          </select>
+        </div>
+        <div class="col-md-1 text-md-end text-muted small">
+          <span id="game-count">{{ len $games }}</span>
+        </div>
+      </div>
+      <hr class="mb-4">
     </div>
+  </div>
+
+  <div class="row" id="game-grid">
+    {{ range $index, $game := $games }}
+      {{ partial "game-card.html" (dict "game" $game "index" $index) }}
+    {{ end }}
+  </div>
+
+  <p id="game-empty-state" class="text-center text-muted my-5" style="display: none;">
+    No games match the current filter.
+  </p>
 </div>
+
+<script>
+(function () {
+  var grid = document.getElementById('game-grid');
+  if (!grid) return;
+
+  var searchInput = document.getElementById('game-search');
+  var systemSelect = document.getElementById('game-system-filter');
+  var sortSelect = document.getElementById('game-sort');
+  var countEl = document.getElementById('game-count');
+  var emptyEl = document.getElementById('game-empty-state');
+  var cards = Array.prototype.slice.call(grid.children);
+
+  function parseGameDate(str) {
+    if (!str) return 0;
+    var parts = str.trim().split('/');
+    if (parts.length !== 3) return 0;
+    var month = parseInt(parts[0], 10);
+    var day = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+    if (isNaN(month) || isNaN(day) || isNaN(year)) return 0;
+    if (year < 100) year += 2000;
+    return new Date(year, month - 1, day).getTime();
+  }
+
+  cards.forEach(function (card) {
+    card._ts = parseGameDate(card.dataset.date);
+    card._rating = parseFloat(card.dataset.rating) || 0;
+    card._idx = parseInt(card.dataset.index, 10) || 0;
+    card._title = (card.dataset.title || '').toLowerCase();
+    card._notes = (card.dataset.notes || '').toLowerCase();
+    card._system = card.dataset.system || '';
+  });
+
+  function update() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var sys = systemSelect.value;
+    var sortBy = sortSelect.value;
+
+    cards.sort(function (a, b) {
+      if (sortBy === 'date-desc') return (b._ts - a._ts) || (b._idx - a._idx);
+      if (sortBy === 'rating-desc') return (b._rating - a._rating) || (b._ts - a._ts);
+      if (sortBy === 'title-asc') return a._title.localeCompare(b._title);
+      return a._idx - b._idx;
+    });
+
+    var visible = 0;
+    var frag = document.createDocumentFragment();
+    cards.forEach(function (card) {
+      var matchSystem = !sys || card._system === sys;
+      var matchQuery = !q || card._title.indexOf(q) !== -1 || card._notes.indexOf(q) !== -1 || card._system.toLowerCase().indexOf(q) !== -1;
+      var show = matchSystem && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+    countEl.textContent = visible + ' / ' + cards.length;
+    emptyEl.style.display = visible === 0 ? '' : 'none';
+  }
+
+  searchInput.addEventListener('input', update);
+  systemSelect.addEventListener('change', update);
+  sortSelect.addEventListener('change', update);
+  update();
+})();
+</script>
 {{ end }}

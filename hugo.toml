@@ -1,5 +1,5 @@
 baseURL = 'https://bsurmanski.ca/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'B Surmanski'
 theme = "beautifulhugo"
 canonifyURLs = false
@@ -11,13 +11,13 @@ enableGitInfo = true
     mainSections = ["photography", "tech"]
     favicon = "img021.png"
     selfHosted = true
-    commit = "https://github.com/bsurmanski/bsurmanskica/tree/"
+    commit = "https://github.com/bsurmanski/bsurmanskica/commit/"
 
 [params.author]
     name = "Brandon Surmanski"
     website = "https://bsurmanski.ca"
     github = "bsurmanski"
-    linkedin = "in/bsurmanski"
+    linkedin = "https://linkedin.com/in/bsurmanski"
     500px = "bsurmanski"
     itchio = "bsurmanski"
     instagram = "bsurmanski"
@@ -26,7 +26,7 @@ enableGitInfo = true
 [[menu.main]]
     name = "Photography"
     url = "/photography/"
-    weight = 20
+    weight = 10
 
 [[menu.main]]
     name = "Tech"
@@ -49,3 +49,6 @@ enableGitInfo = true
     name = "About Me"
     url = "/page/about/"
     weight = 40
+
+[markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false

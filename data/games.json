@@ -7,7 +7,7 @@
         "timeToBeat": "6:00",
         "cheats": false,
         "rating": 8.0,
-        "notes": "Fairly linear. decent mobile summary of BK formula. ",
+        "notes": "Fairly linear. decent mobile summary of BK formula.",
         "image": "images/games/banjo-kazooie-gruntys-revenge.jpg"
     },
     {
@@ -24,7 +24,7 @@
     {
         "title": "Castlevania Circle of the Moon",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/17/2024",
         "timeToBeat": "3:40",
         "cheats": false,
@@ -35,7 +35,7 @@
     {
         "title": "Harry Potter and the Sorcerer's Stone",
         "system": "GBC",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/18/2024",
         "timeToBeat": "6:36",
         "cheats": false,
@@ -46,7 +46,7 @@
     {
         "title": "Pajama Sam",
         "system": "pc, steam deck",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/21/2024",
         "timeToBeat": "2:00",
         "cheats": false,
@@ -68,7 +68,7 @@
     {
         "title": "Mother 3",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/8/2024",
         "timeToBeat": "20:04",
         "cheats": false,
@@ -79,7 +79,7 @@
     {
         "title": "Final Fantasy Adventure",
         "system": "GB",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/14/2024",
         "timeToBeat": "9:29",
         "cheats": false,
@@ -90,7 +90,7 @@
     {
         "title": "Kirby and the Forgotten Land",
         "system": "Switch",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/17/2024",
         "timeToBeat": "0:00",
         "cheats": false,
@@ -139,13 +139,13 @@
         "timeToBeat": "4:16",
         "cheats": false,
         "rating": 9.0,
-        "notes": "essential SNES. Excellent graphics and sound, every level has a new gimmick. A bit hard in spots. 3D isn't as readable as something like Mario World. ",
+        "notes": "essential SNES. Excellent graphics and sound, every level has a new gimmick. A bit hard in spots. 3D isn't as readable as something like Mario World.",
         "image": "images/games/donkey-kong-country.jpg"
     },
     {
         "title": "Dragon Warrior 2",
         "system": "GBC",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/7/2024",
         "timeToBeat": "11:30",
         "cheats": false,
@@ -178,7 +178,7 @@
     {
         "title": "Final Fantasy 1",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/25/2024",
         "timeToBeat": "12:52",
         "cheats": false,
@@ -205,13 +205,13 @@
         "timeToBeat": "14:44",
         "cheats": false,
         "rating": 9.0,
-        "notes": "Peak of the Mario and Luigi series. Battles are engaging and interesting, conversely to other RPGs where battles are often a chore. Bro items are fun minigames. Enemies are well designed. Overworld could be a little better. ",
+        "notes": "Peak of the Mario and Luigi series. Battles are engaging and interesting, conversely to other RPGs where battles are often a chore. Bro items are fun minigames. Enemies are well designed. Overworld could be a little better.",
         "image": "images/games/mario-and-luigi-partners-in-time.jpg"
     },
     {
         "title": "Final Fantasy X HD",
         "system": "Vita",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/18/2024",
         "timeToBeat": "38:25",
         "cheats": false,
@@ -222,7 +222,7 @@
     {
         "title": "Luigi's Mansion: Dark Moon",
         "system": "3DS",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/27/2024",
         "timeToBeat": "14:22",
         "cheats": false,
@@ -321,7 +321,7 @@
     {
         "title": "Gargoyle's Quest",
         "system": "GB",
-        "completionType": "nan",
+        "completionType": "",
         "date": "9/10/2024",
         "timeToBeat": "1:52",
         "cheats": false,
@@ -343,7 +343,7 @@
     {
         "title": "Mario and Luigi Superstar Saga",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "9/23/2024",
         "timeToBeat": "14:35",
         "cheats": false,
@@ -354,12 +354,12 @@
     {
         "title": "Pokemon Trading Card Game",
         "system": "GBC",
-        "completionType": "nan",
+        "completionType": "",
         "date": "10/9/2024",
         "timeToBeat": "21:37",
         "cheats": false,
         "rating": 8.0,
-        "notes": "Pretty fun TCG gameplay. A decent chunk of a battles outcome depends on coinflips and draw, though ",
+        "notes": "Pretty fun TCG gameplay. A decent chunk of a battles outcome depends on coinflips and draw, though",
         "image": "images/games/pokemon-trading-card-game.jpg"
     },
     {
@@ -370,13 +370,13 @@
         "timeToBeat": "0:45",
         "cheats": false,
         "rating": 9.0,
-        "notes": "A delightful short-and-sweet platformer. Can be beat in a single sitting. The background and art are creative and imaginative for early Gameboy. ",
+        "notes": "A delightful short-and-sweet platformer. Can be beat in a single sitting. The background and art are creative and imaginative for early Gameboy.",
         "image": "images/games/kirbys-dreamland.jpg"
     },
     {
         "title": "Noobow",
         "system": "GB",
-        "completionType": "nan",
+        "completionType": "",
         "date": "10/15/2024",
         "timeToBeat": "0:45",
         "cheats": false,
@@ -387,7 +387,7 @@
     {
         "title": "Pilot Wings 64",
         "system": "N64",
-        "completionType": "nan",
+        "completionType": "",
         "date": "10/19/2024",
         "timeToBeat": "5:00",
         "cheats": false,
@@ -398,12 +398,12 @@
     {
         "title": "Crystalis",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "10/23/2024",
         "timeToBeat": "9:00",
         "cheats": false,
         "rating": 6.0,
-        "notes": "It's got some cool ideas and starts off strong, but suffers from the same issue as every NES RPG. The level scaling is slow and sloppy, the overworld is cool but the dungeons are attrition mazes. And near the end there starts to be some unfair puzzles. ",
+        "notes": "It's got some cool ideas and starts off strong, but suffers from the same issue as every NES RPG. The level scaling is slow and sloppy, the overworld is cool but the dungeons are attrition mazes. And near the end there starts to be some unfair puzzles.",
         "image": "images/games/crystalis.jpg"
     },
     {
@@ -420,7 +420,7 @@
     {
         "title": "Super Mario Bros",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "11/19/24",
         "timeToBeat": "2:00",
         "cheats": false,
@@ -431,7 +431,7 @@
     {
         "title": "Mario and Luigi: Dream Team",
         "system": "3DS",
-        "completionType": "nan",
+        "completionType": "",
         "date": "11/24/24",
         "timeToBeat": "34:08",
         "cheats": false,
@@ -442,7 +442,7 @@
     {
         "title": "Legend of Zelda",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "11/25/24",
         "timeToBeat": "4:44",
         "cheats": false,
@@ -453,7 +453,7 @@
     {
         "title": "Kirby's Adventure",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "12/05/24",
         "timeToBeat": "3:00",
         "cheats": false,
@@ -464,7 +464,7 @@
     {
         "title": "Zelda II: The Adventure of Link",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "12/11/24",
         "timeToBeat": "7:01",
         "cheats": false,
@@ -497,7 +497,7 @@
     {
         "title": "Pikmin 4",
         "system": "Switch",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/16/25",
         "timeToBeat": "13:35",
         "cheats": false,
@@ -508,7 +508,7 @@
     {
         "title": "Final Fantasy VI",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/30/25",
         "timeToBeat": "32:19",
         "cheats": false,
@@ -519,12 +519,12 @@
     {
         "title": "Super Mario Bros 3",
         "system": "NES",
-        "completionType": "double whistle ",
+        "completionType": "double whistle",
         "date": "2/1/25",
         "timeToBeat": "0:00",
         "cheats": false,
         "rating": 0,
-        "notes": "nan",
+        "notes": "",
         "image": "images/games/super-mario-bros-3.jpg"
     },
     {
@@ -541,7 +541,7 @@
     {
         "title": "Turbo Outrun",
         "system": "Genesis",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/7/25",
         "timeToBeat": "0:45",
         "cheats": false,
@@ -552,18 +552,18 @@
     {
         "title": "Rad Racer",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/7/25",
         "timeToBeat": "0:46",
         "cheats": false,
         "rating": 7.0,
-        "notes": "Derivative of Outrun, but still one of the best racers on the NES. 3D is a weird gimmick. ",
+        "notes": "Derivative of Outrun, but still one of the best racers on the NES. 3D is a weird gimmick.",
         "image": "images/games/rad-racer.jpg"
     },
     {
         "title": "Wario Land 4",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/12/25",
         "timeToBeat": "4:14",
         "cheats": false,
@@ -574,12 +574,12 @@
     {
         "title": "Contra",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/15/25",
         "timeToBeat": "0:32",
         "cheats": false,
         "rating": 8.0,
-        "notes": "Solid run and gun for the NES. ",
+        "notes": "Solid run and gun for the NES.",
         "image": "images/games/contra.jpg"
     },
     {
@@ -640,7 +640,7 @@
     {
         "title": "Chrono Trigger",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/10/25",
         "timeToBeat": "18:36",
         "cheats": false,
@@ -651,7 +651,7 @@
     {
         "title": "Kirby Super Star",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/18/25",
         "timeToBeat": "3:46",
         "cheats": false,
@@ -673,7 +673,7 @@
     {
         "title": "Final Fantasy VIII",
         "system": "PS1",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/13/25",
         "timeToBeat": "38:06",
         "cheats": false,
@@ -684,7 +684,7 @@
     {
         "title": "Super Mario Sunshine",
         "system": "GCN",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/18/25",
         "timeToBeat": "13:39",
         "cheats": false,
@@ -695,12 +695,12 @@
     {
         "title": "Rocket Knight Adventure",
         "system": "Genesis",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/18/25",
         "timeToBeat": "1:24",
         "cheats": false,
         "rating": 7.0,
-        "notes": "Decent platformer. looks good, plays alright. harder than it should be in my opinion ",
+        "notes": "Decent platformer. looks good, plays alright. harder than it should be in my opinion",
         "image": "images/games/rocket-knight-adventure.jpg"
     },
     {
@@ -744,13 +744,13 @@
         "timeToBeat": "8:00",
         "cheats": false,
         "rating": 7.0,
-        "notes": "Calling this a game would be misleading. it's more of a digital museum. They have some really cool insights and design details. ",
-        "image": "images/games/switch-2-welcome-tour.jpg"
+        "notes": "Calling this a game would be misleading. it's more of a digital museum. They have some really cool insights and design details.",
+        "image": ""
     },
     {
         "title": "Final Fantasy IX",
         "system": "PS1",
-        "completionType": "nan",
+        "completionType": "",
         "date": "7/8/25",
         "timeToBeat": "28:11",
         "cheats": false,
@@ -761,7 +761,7 @@
     {
         "title": "Donkey Kong Country 2",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "7/11/25",
         "timeToBeat": "2:56",
         "cheats": false,
@@ -772,7 +772,7 @@
     {
         "title": "Donkey Kong Bananza",
         "system": "Switch 2",
-        "completionType": "nan",
+        "completionType": "",
         "date": "8/1/25",
         "timeToBeat": "20:00",
         "cheats": false,
@@ -794,7 +794,7 @@
     {
         "title": "Mario and Luigi: Bowsers Inside Story",
         "system": "DS",
-        "completionType": "nan",
+        "completionType": "",
         "date": "8/15/25",
         "timeToBeat": "20:00",
         "cheats": false,
@@ -827,8 +827,8 @@
     {
         "title": "Super Mario Bros 2 (USA)",
         "system": "NES",
-        "completionType": "nan",
-        "date": "nan",
+        "completionType": "",
+        "date": "",
         "timeToBeat": "1:08",
         "cheats": false,
         "rating": 8.0,
@@ -862,16 +862,16 @@
         "system": "Switch 2",
         "completionType": "70 star",
         "date": "12/20/25",
-        "timeToBeat": "nan",
+        "timeToBeat": "",
         "cheats": false,
         "rating": 9.0,
-        "notes": "A classic. The levels are fun and inventive. the gravity mechanic is unique and whimsical. ",
+        "notes": "A classic. The levels are fun and inventive. the gravity mechanic is unique and whimsical.",
         "image": "images/games/super-mario-galaxy.jpg"
     },
     {
         "title": "Wario World",
         "system": "GCN",
-        "completionType": "nan",
+        "completionType": "",
         "date": "01/07/26",
         "timeToBeat": "6:08",
         "cheats": false,
@@ -882,7 +882,7 @@
     {
         "title": "Kirby Pinball Land",
         "system": "GB",
-        "completionType": "nan",
+        "completionType": "",
         "date": "01/08/26",
         "timeToBeat": "1:30",
         "cheats": false,
@@ -893,7 +893,7 @@
     {
         "title": "The Great Waldo Search",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/9/26",
         "timeToBeat": "0:20",
         "cheats": false,
@@ -904,18 +904,18 @@
     {
         "title": "Sesame Street Elmos Adventure in Grouchland",
         "system": "GBC",
-        "completionType": "nan",
+        "completionType": "",
         "date": "1/20/26",
         "timeToBeat": "0:15",
         "cheats": false,
         "rating": 3.0,
         "notes": "Played it for the achievement points. Extremely short, pretty unsurprizing platformer.",
-        "image": "images/games/sesame-street-elmos-adventure-in-grouchland.jpg"
+        "image": ""
     },
     {
         "title": "Final Fantasy 5",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "2/18",
         "timeToBeat": "36:17",
         "cheats": false,
@@ -926,40 +926,40 @@
     {
         "title": "Mario's Time Machine",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/2/26",
         "timeToBeat": "2:04",
         "cheats": false,
         "rating": 4.0,
-        "notes": "A middling education game. the content is alright. it's entirely communicated with text and fill-in-the-blank puzzles. I don't quite understand the point of the 'surfing' section; probably for screenshots ",
+        "notes": "A middling education game. the content is alright. it's entirely communicated with text and fill-in-the-blank puzzles. I don't quite understand the point of the 'surfing' section; probably for screenshots",
         "image": "images/games/marios-time-machine.jpg"
     },
     {
         "title": "Super Mario Bros 3 (Super Mario Advanced 4)",
         "system": "GBA",
-        "completionType": "double whistle ",
+        "completionType": "double whistle",
         "date": "3/3/26",
         "timeToBeat": "0:31",
         "cheats": false,
         "rating": 9.0,
         "notes": "speedrun of the shortest route. World 8 is a bit brutal.",
-        "image": "images/games/super-mario-bros-3-super-mario-advanced-4.jpg"
+        "image": ""
     },
     {
         "title": "Super Mario World (Super Mario Advanced 2)",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/3/26",
         "timeToBeat": "0:20",
         "cheats": false,
         "rating": 10.0,
         "notes": "speedrun of the shortest route. The best 2D mario.",
-        "image": "images/games/super-mario-world-super-mario-advanced-2.jpg"
+        "image": ""
     },
     {
         "title": "Mario's Early Years - Fun With Numbers",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/25/26",
         "timeToBeat": "0:20",
         "cheats": false,
@@ -970,7 +970,7 @@
     {
         "title": "Mario's Early Years - Preschool Fun",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/25/26",
         "timeToBeat": "0:20",
         "cheats": false,
@@ -981,7 +981,7 @@
     {
         "title": "Mario's Early Years - Fun With Letters",
         "system": "SNES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/25/26",
         "timeToBeat": "0:20",
         "cheats": false,
@@ -992,20 +992,20 @@
     {
         "title": "Super Mario Bros 2 (Super Mario Advanced)",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/26/26",
         "timeToBeat": "1:41",
         "cheats": false,
         "rating": 8.0,
         "notes": "A nicer improved version of Mario 2.",
-        "image": "images/games/super-mario-bros-2-super-mario-advanced.jpg"
+        "image": ""
     },
     {
         "title": "Wario Land 2",
         "system": "GBC",
-        "completionType": "nan",
+        "completionType": "",
         "date": "3/31/26",
-        "timeToBeat": "nan",
+        "timeToBeat": "",
         "cheats": false,
         "rating": 8.0,
         "notes": "A great improvement on Wario Land 1. The branching story is very cool, and makes it very replayable. The focus on collecting coins with no health is an innovative twist on classic platformers.",
@@ -1014,7 +1014,7 @@
     {
         "title": "Metroid Zero Mission",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/7/26",
         "timeToBeat": "2:57",
         "cheats": false,
@@ -1025,7 +1025,7 @@
     {
         "title": "Metroid",
         "system": "NES",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/7/26",
         "timeToBeat": "2:05",
         "cheats": false,
@@ -1036,7 +1036,7 @@
     {
         "title": "DigDug",
         "system": "Atari 2600",
-        "completionType": "nan",
+        "completionType": "",
         "date": "4/14/26",
         "timeToBeat": "0:15",
         "cheats": false,
@@ -1047,18 +1047,18 @@
     {
         "title": "Kirby Star Stacker",
         "system": "GB",
-        "completionType": "super hard difficulty ",
+        "completionType": "super hard difficulty",
         "date": "4/22/26",
         "timeToBeat": "2:10",
         "cheats": false,
         "rating": 7.0,
-        "notes": "\"baby's first falling block game\". it's a simple fun falling block game. the cascades are frequent and exciting ",
+        "notes": "\"baby's first falling block game\". it's a simple fun falling block game. the cascades are frequent and exciting",
         "image": "images/games/kirby-star-stacker.jpg"
     },
     {
         "title": "Advance Wars 2 - Black Hole Rising",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "5/6/26",
         "timeToBeat": "24:14",
         "cheats": false,
@@ -1080,7 +1080,7 @@
     {
         "title": "Advance Wars",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "5/14/26",
         "timeToBeat": "7:24",
         "cheats": false,
@@ -1091,12 +1091,12 @@
     {
         "title": "Kirby Nightmare in Dreamland",
         "system": "GBA",
-        "completionType": "nan",
+        "completionType": "",
         "date": "5/22/26",
         "timeToBeat": "1:40",
         "cheats": false,
         "rating": 8.0,
-        "notes": "Not as good as Amazing Mirror, but still a solid Kirby game ",
+        "notes": "Not as good as Amazing Mirror, but still a solid Kirby game",
         "image": "images/games/kirby-nightmare-in-dreamland.png"
     },
     {

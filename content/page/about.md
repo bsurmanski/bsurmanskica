@@ -1,4 +1,6 @@
-# About Me
+---
+title: "About Me"
+---
 
 I'm just a guy, you know?
 
