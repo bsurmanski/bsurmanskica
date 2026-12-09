@@ -8,7 +8,7 @@ category: photography
 publish: "true"
 ---
 
-*If you aren't interested in the procedure and just want to see the results, skip to [part 2 (Results)](../1709_myth_color_film_cast_p2/).*
+*If you aren't interested in the procedure and just want to see the results, skip to [part 2 (Results)](/photography/1709_myth_color_film_cast_p2/).*
 
 ## Introduction
 
@@ -107,4 +107,4 @@ I did the following for each development cycle:
 - The film was scanned using a Epson v550 scanner. Auto-exposure was  turned on, but otherwise no other color correction was used. I believe  the 'auto-exposure' option works on a per-channel basis. This isn't  entirely unrealistic since if you are creating an analog print using an  enlarger, the light channels can similarly be adjusted independently.
 
 
-***Next, check out [part 2 (Results)](../1709_myth_color_film_cast_p2/).***
+***Next, check out [part 2 (Results)](/photography/1709_myth_color_film_cast_p2/).***

@@ -104,6 +104,12 @@
     border-top-color: #5c2b2b;
     color: #feb2b2;
   }
+  .game-count-label {
+    color: #555;
+  }
+  [data-theme="dark"] .game-count-label {
+    color: var(--dark-muted);
+  }
   [data-theme="dark"] .game-filter-control {
     background-color: var(--dark-card-bg);
     border-color: var(--dark-surface);
@@ -111,5 +117,14 @@
   }
   [data-theme="dark"] .game-filter-control::placeholder {
     color: var(--dark-muted);
+  }
+  [data-theme="dark"] .navbar-custom {
+    background-color: #1e1e1e;
+    border-bottom-color: var(--dark-surface);
+  }
+  [data-theme="dark"] .navbar-custom .navbar-brand,
+  [data-theme="dark"] .navbar-custom .nav-link,
+  [data-theme="dark"] .navbar-custom .theme-toggle {
+    color: #e6e6e6;
   }
 </style>
