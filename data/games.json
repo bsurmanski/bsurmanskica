@@ -745,7 +745,7 @@
         "cheats": false,
         "rating": 7.0,
         "notes": "Calling this a game would be misleading. it's more of a digital museum. They have some really cool insights and design details.",
-        "image": ""
+        "image": "images/games/switch-2-welcome-tour.jpg"
     },
     {
         "title": "Final Fantasy IX",
@@ -910,7 +910,7 @@
         "cheats": false,
         "rating": 3.0,
         "notes": "Played it for the achievement points. Extremely short, pretty unsurprizing platformer.",
-        "image": ""
+        "image": "images/games/sesame-street-elmos-adventure-in-grouchland.jpg"
     },
     {
         "title": "Final Fantasy 5",
@@ -943,7 +943,7 @@
         "cheats": false,
         "rating": 9.0,
         "notes": "speedrun of the shortest route. World 8 is a bit brutal.",
-        "image": ""
+        "image": "images/games/super-mario-bros-3-super-mario-advanced-4.jpg"
     },
     {
         "title": "Super Mario World (Super Mario Advanced 2)",
@@ -954,7 +954,7 @@
         "cheats": false,
         "rating": 10.0,
         "notes": "speedrun of the shortest route. The best 2D mario.",
-        "image": ""
+        "image": "images/games/super-mario-world-super-mario-advanced-2.jpg"
     },
     {
         "title": "Mario's Early Years - Fun With Numbers",
@@ -998,7 +998,7 @@
         "cheats": false,
         "rating": 8.0,
         "notes": "A nicer improved version of Mario 2.",
-        "image": ""
+        "image": "images/games/super-mario-bros-2-super-mario-advanced.jpg"
     },
     {
         "title": "Wario Land 2",
