@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Nishika 3D Studio",
+    "category": "Photography",
+    "description": "Turn Nishika N8000, Nimslo 3D, or Reto3D quadrascopic film scans into aligned 3D wigglegram GIFs and WebM loops. Auto-detects black film dividers, locks onto any clicked focal plane with sub-pixel template matching, and runs 100% in your browser.",
+    "url": "https://nishika.bsurmanski.ca/",
+    "repo": "https://github.com/bsurmanski/cv_nish_gif",
+    "tags": ["Film", "Computer Vision", "GIF"]
+  },
+  {
+    "name": "SMW96 — Super Mario World Missing Exit Finder",
+    "category": "Retro Gaming",
+    "description": "Stuck at 95/96 in Super Mario World? Drop an SNES .srm save file or emulator savestate to check all 96 normal and secret exits across Mario A, B, and C — complete with Switch Palace status and secret-exit hints.",
+    "url": "https://smw96.bsurmanski.ca/",
+    "repo": "https://github.com/bsurmanski/smw96",
+    "tags": ["SNES", "SRAM", "★96"]
+  }
+]

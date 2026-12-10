@@ -48,6 +48,11 @@ enableGitInfo = true
     weight = 30
 
 [[menu.main]]
+    name = "Tools"
+    url = "/tools/"
+    weight = 35
+
+[[menu.main]]
     name = "About Me"
     url = "/page/about/"
     weight = 40

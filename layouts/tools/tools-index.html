@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{- $tools := hugo.Data.tools -}}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row">
+    <div class="col-lg-12">
+      {{ with .Content }}
+      <div class="mb-3">{{ . }}</div>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="row">
+    {{ range $tool := $tools }}
+    <div class="col-md-6 mb-4">
+      <div class="card tool-card h-100 shadow-sm d-flex flex-column">
+        <div class="card-body d-flex flex-column flex-grow-1 p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            {{ with $tool.category }}
+            <span class="badge tool-category-badge">{{ . }}</span>
+            {{ end }}
+            <span class="tool-host-label">{{ replaceRE "^https?://|/$" "" $tool.url }}</span>
+          </div>
+
+          <h3 class="card-title mt-1 mb-2 fw-bold fs-4">
+            <a class="tool-title-link" href="{{ $tool.url }}">{{ $tool.name }}</a>
+          </h3>
+
+          <p class="tool-description flex-grow-1">{{ $tool.description }}</p>
+
+          {{ with $tool.tags }}
+          <div class="d-flex flex-wrap gap-1 mb-3">
+            {{ range . }}
+            <span class="tool-tag">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ end }}
+
+          <div class="d-flex align-items-center gap-2 mt-auto pt-2">
+            <a href="{{ $tool.url }}" class="btn tool-launch-btn">Open Tool &rarr;</a>
+            {{ with $tool.repo }}
+            <a href="{{ . }}" target="_blank" rel="noopener" class="btn tool-repo-btn">GitHub</a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
