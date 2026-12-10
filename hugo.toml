@@ -5,13 +5,22 @@ theme = "beautifulhugo"
 canonifyURLs = false
 enableGitInfo = true
 
+[outputs]
+    home = ["HTML", "RSS", "JSON"]
+
 [params]
+    subtitle = "Software Developer · Photographer · Retro Gamer"
     readingTime = true
+    showRelatedPosts = true
+    rss = true
     logo = "img001.jpg"
     mainSections = ["photography", "tech"]
     favicon = "img021.png"
     selfHosted = true
     commit = "https://github.com/bsurmanski/bsurmanskica/commit/"
+
+[params.search]
+    provider = "fuse"
 
 [params.author]
     name = "Brandon Surmanski"
@@ -19,7 +28,7 @@ enableGitInfo = true
     github = "bsurmanski"
     linkedin = "https://linkedin.com/in/bsurmanski"
     500px = "bsurmanski"
-    itchio = "bsurmanski"
+    itchio = "https://bsurmanski.itch.io"
     instagram = "bsurmanski"
 
 
@@ -35,15 +44,8 @@ enableGitInfo = true
 
 [[menu.main]]
     name = "Gaming"
-    weight = 30
-    hasChildren = true
-    identifier = "gaming"
-
-[[menu.main]]
-    name = "Micro Reviews"
     url = "/games/"
-    parent = "gaming"
-    weight = 10
+    weight = 30
 
 [[menu.main]]
     name = "About Me"

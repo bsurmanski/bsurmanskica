@@ -1,6 +1,12 @@
 {{- $dest := strings.TrimPrefix "./" .Destination -}}
 {{- $image := .Page.Resources.GetMatch $dest -}}
-<figure class="text-center my-2">
+{{- $captionHTML := "" -}}
+{{- $captionPlain := "" -}}
+{{- with .Title -}}
+  {{- $captionHTML = . | $.Page.RenderString -}}
+  {{- $captionPlain = $captionHTML | plainify -}}
+{{- end -}}
+<figure>
   {{- if $image -}}
     {{- /* Image is a Page Resource (Bundle) */ -}}
     <a href="{{ $image.RelPermalink }}"
@@ -12,7 +18,7 @@
            loading="lazy"
            decoding="async"
            class="img-fluid"
-           {{ with .Title }}title="{{ . }}"{{ end }} />
+           {{ with $captionPlain }}title="{{ . }}"{{ end }} />
     </a>
   {{- else -}}
     {{- /* Image is in static/ or is an external URL */ -}}
@@ -22,10 +28,10 @@
            loading="lazy"
            decoding="async"
            class="img-fluid"
-           {{ with .Title }}title="{{ . }}"{{ end }} />
+           {{ with $captionPlain }}title="{{ . }}"{{ end }} />
     </a>
   {{- end -}}
-  {{- with .Title -}}
+  {{- with $captionHTML -}}
     <figcaption>{{ . }}</figcaption>
   {{- end -}}
 </figure>

@@ -16,29 +16,17 @@ Last Sunday, I attended another AI competition, this one was hosted at the Shopi
 
  Firstly, wow, the Shopify lounge is big. It even has a slide between floors! 
 
-
-
-| ![img](A75722A2-C227-469D-9F91-DC03D3E78060.jpeg)                |
-| ---------------------------------------------------------------- |
-| check out that slide on the left! Unpictured, an arcade machine! |
+![Shopify lounge slide between floors](A75722A2-C227-469D-9F91-DC03D3E78060.jpeg "Check out that slide on the left! Unpictured, an arcade machine!")
 
 Among the other impressive features, an arcade machine, full wall mural of a unicorn knight battle, and of course, a free espresso machine. It looked like a delightful place to work on a day to day basis.
 
-
-
-| ![img](D4102549-1DF7-4A19-A947-B3AB4552FF36.jpeg) |
-| --------------------------------------------------- |
-| Unicorn knights face off!                           |
+![Unicorn knight battle wall mural at the Shopify lounge](D4102549-1DF7-4A19-A947-B3AB4552FF36.jpeg "Unicorn knights face off!")
 
 ## Bomberman
 
 Anyways, I wasn't there just to drink fancy lattes and ride slides. The goal of this AI challenge was to create an AI for a bomberman clone. If you have never tried bomberman, go try it. Its quite a fun game. There is a grid of destructible rocks and indestructible walls and the point is to lay down bombs to destroy rocks and catch the enemy players in an explosion.
 
-
-
-| ![http://199.101.98.242/media/shots/38646-Mega_Bomberman_(USA)-3.png](38646-Mega_Bomberman_(USA)-3.png) |
-| ------------------------------------------------------------ |
-| Place bombs, explode stuff (except yourself)                 |
+![Mega Bomberman gameplay screenshot](38646-Mega_Bomberman_(USA)-3.png "Place bombs, explode stuff (except yourself)")
 
 The bomberman implementation used can be found at [on github](https://github.com/aybabtme/bomberman)
  This version of bomberman only has 2 powerups; number of bombs and radius of explosions. This would make logistics easier,
@@ -65,9 +53,7 @@ To keep things simple, I created two classes:  a 'Bomberman' main class to conne
 
 below can be seen an image of the bomberman implementation used. 
 
-| ![img](2014-04-05-201841_1366x768_scrot.png) |
-| ------------------------------------------------------------ |
-| Green are unbreakable walls, brown are breakable rocks. Also visible are the  players (marked as p1, p2, p4), bombs (marked as BB) and flames from an  explosion (marked as +) |
+![Terminal screenshot of the Bomberman competition board](2014-04-05-201841_1366x768_scrot.png "Green are unbreakable walls, brown are breakable rocks. Also visible are the players (marked as p1, p2, p4), bombs (marked as BB) and flames from an explosion (marked as +)")
 
 ### Ideas and Things
 

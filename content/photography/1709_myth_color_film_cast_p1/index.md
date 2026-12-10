@@ -31,13 +31,9 @@ It seems to be common consensus that when processing C41 (color  negative) film 
 - 1 tea tin to store undeveloped film
 - 3 disposable water bottles to store chemicals
 
-| ![img](IMG_20170823_200952-1781042618554-13.jpg) |
-| :------------------------------------------------: |
-|      All the gear needed to take the photos.       |
+![Camera and shooting gear used for the experiment](IMG_20170823_200952-1781042618554-13.jpg "All the gear needed to take the photos.")
 
-| ![img](IMG_20170823_200441-1781042618554-15.jpg) |
-| :------------------------------------------------: |
-|     All equipment needed to develop the film.      |
+![Film development tank, chemicals, and measuring equipment](IMG_20170823_200441-1781042618554-15.jpg "All equipment needed to develop the film.")
 
 ## Procedure
 
@@ -58,11 +54,7 @@ For this, The film camera was set up on the tripod and a friend took 24  picture
 
 In the dark, the film was extracted from the film canister and sliced  into roughly measured slices. There is one issue I needed to address:  until the film is developed, it is impossible to know where each frame  lies on the film. When loading the film into the camera, it could have  been offset by a bit. I worked around this by attempting to keep each  measure to roughly twice the length of a single frame; due to something  like [Nyquist's Theorem](https://www.quora.com/What-is-the-intuitive-meaning-of-the-Nyquist%E2%80%93Shannon-sampling-theorem-Why-is-it-that-the-sampling-frequency-has-to-be-greater-than-twice-of-the-message-signal-What-is-the-physical-meaning-and-significance-of-over-and-under-sampling), I'm guaranteed to get at least one complete frame per slice if each slice is twice the length of a frame.
 
-
-| ![img](_DSC0022.jpeg)   |
-| :----------------------------------------------------------: |
-| A roughly measured cut of folded tape was used to feel out correct lengths of film.  I needed to improvise since in the dark a ruler could not be used. |
-
+![Folded tape used to measure film lengths in the dark](_DSC0022.jpeg "A roughly measured cut of folded tape was used to feel out correct lengths of film. I needed to improvise since in the dark a ruler could not be used.")
 
 All film segments were stored in a tea tin so they can remain in a  light-tight environment until I need to develop them. Once the film was  sliced and stored in the tea tin, the lights could come back on.
 
@@ -80,18 +72,14 @@ I did the following for each development cycle:
 - Turn off the lights, so the undeveloped film would not be exposed to light
 - Extract a single film slice from the storage tin, carefully closing the tin after
 
-| ![img](_DSC0023.jpeg)    |
-| :----------------------------------------------------------: |
-| I didn't have any tools, so I ripped the cartridge open, by hand, in the dark. I used the technique described in [this](https://www.youtube.com/watch?v=6dmvHKZ7mB4) video. |
+![Film cartridge ripped open by hand](_DSC0023.jpeg "I didn't have any tools, so I ripped the cartridge open by hand in the dark, using the technique described in [this video](https://www.youtube.com/watch?v=6dmvHKZ7mB4).")
 
 - Attach film onto film spool
 - Deposit spool (with film) into the development tank, closing the light tight tin
 - Turn the lights back on
 - create a water-bath to control chemical temperature. this was done  by filling a bathtub with water at a set temperature and submerging the  chemicals in the bath until temperature equalized
 
-| ![img](_DSC0024.jpeg)    |
-| :----------------------------------------------------------: |
-| Chemicals warming up to set temperature in water bath. The water was set slightly higher than the target temperature then the chemicals and water bath  were let to cool down to the target. Looks a bit silly, but it works. |
+![C41 chemical bottles warming in a bathtub water bath](_DSC0024.jpeg "Chemicals warming up to set temperature in water bath. The water was set slightly higher than the target temperature then the chemicals and water bath were let to cool down to the target. Looks a bit silly, but it works.")
 
 - prewash film by pouring water (of set temperature, from the  water-bath) into development tank and lightly agitating for one minute.  The water was then poured out
 - pour in developer. agitation was done according to the Arista  instructions unless otherwise specified in the results. After an elapsed time (dependent on results), the developer was poured back into the  bottle for reuse
@@ -99,10 +87,7 @@ I did the following for each development cycle:
 - rinse the film
 - the film was hung up to dry on film hooks
 
-
-| ![Two independently developed film slices drying on film clips](_DSC0025.jpeg) |
-| :----------------------------------------------------------: |
-| Two independently developed film slices drying on film clips. Here you can  see the frames aren't aligned on the slices, but it doesn't matter since they are long enough for two frames |
+![Two independently developed film slices drying on film clips](_DSC0025.jpeg "Two independently developed film slices drying on film clips. Here you can see the frames aren't aligned on the slices, but it doesn't matter since they are long enough for two frames.")
 
 - The film was scanned using a Epson v550 scanner. Auto-exposure was  turned on, but otherwise no other color correction was used. I believe  the 'auto-exposure' option works on a per-channel basis. This isn't  entirely unrealistic since if you are creating an analog print using an  enlarger, the light channels can similarly be adjusted independently.
 

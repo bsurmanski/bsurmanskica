@@ -1,4 +1,91 @@
 <style>
+  /* Mobile navbar: hide overlapping floating avatar on narrow viewports so nav buttons & titles stay clean */
+  @media (max-width: 767.98px) {
+    .navbar-custom .avatar-container {
+      display: none;
+    }
+    .intro-header.no-img {
+      margin-top: 72px;
+    }
+  }
+
+  /* Comfortable reading measure on blog posts */
+  .blog-post {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  /* Clean native figure & figcaption styling for blog images */
+  .blog-post figure {
+    margin: 1.75rem auto;
+    text-align: center;
+  }
+  .blog-post figure a {
+    display: inline-block;
+  }
+  .blog-post figure img {
+    border-radius: 4px;
+    max-width: 100%;
+    height: auto;
+  }
+  .blog-post figure figcaption {
+    margin-top: 0.45rem;
+    padding: 0 0.5rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #666;
+  }
+
+  /* Dark mode polish: navbar, mobile hamburger, dividers, tags, footer, figures */
+  [data-theme="dark"] .navbar-custom {
+    background-color: #1e1e1e;
+    border-bottom-color: var(--dark-surface);
+  }
+  [data-theme="dark"] .navbar-custom .navbar-brand,
+  [data-theme="dark"] .navbar-custom .nav-link,
+  [data-theme="dark"] .navbar-custom .theme-toggle {
+    color: #e6e6e6;
+  }
+  [data-theme="dark"] .navbar-custom .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  [data-theme="dark"] .navbar-custom .navbar-toggler-icon {
+    filter: invert(1) brightness(1.1);
+  }
+  [data-theme="dark"] .post-preview {
+    border-bottom-color: #2c2c2c;
+  }
+  [data-theme="dark"] hr {
+    border-color: #3a3a3a;
+    opacity: 0.7;
+  }
+  [data-theme="dark"] .post-preview .post-title {
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .post-preview .post-title:hover {
+    color: var(--dark-link);
+  }
+  [data-theme="dark"] .post-preview .blog-tags a,
+  [data-theme="dark"] .blog-tags a {
+    color: var(--dark-link);
+  }
+  [data-theme="dark"] .blog-post figure figcaption {
+    color: var(--dark-muted);
+  }
+  [data-theme="dark"] .blog-post figure img {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="dark"] footer {
+    background: #1a1a1a;
+    border-top-color: #333;
+  }
+  [data-theme="dark"] footer a {
+    color: #d8d8d8;
+  }
+  [data-theme="dark"] footer .text-muted {
+    color: #b8b8b8 !important;
+  }
+
   /* Social buttons dark-mode contrast */
   [data-theme="dark"] .social-btn {
     color: var(--dark-fg);
@@ -83,6 +170,9 @@
     font-size: 0.82rem;
     font-weight: 500;
   }
+  .game-count-label {
+    color: #555;
+  }
 
   [data-theme="dark"] .game-card {
     background-color: var(--dark-card-bg);
@@ -93,7 +183,8 @@
     color: #f6b93b;
   }
   [data-theme="dark"] .game-unrated,
-  [data-theme="dark"] .game-meta {
+  [data-theme="dark"] .game-meta,
+  [data-theme="dark"] .game-count-label {
     color: var(--dark-muted);
   }
   [data-theme="dark"] .game-notes {
@@ -104,12 +195,6 @@
     border-top-color: #5c2b2b;
     color: #feb2b2;
   }
-  .game-count-label {
-    color: #555;
-  }
-  [data-theme="dark"] .game-count-label {
-    color: var(--dark-muted);
-  }
   [data-theme="dark"] .game-filter-control {
     background-color: var(--dark-card-bg);
     border-color: var(--dark-surface);
@@ -117,14 +202,5 @@
   }
   [data-theme="dark"] .game-filter-control::placeholder {
     color: var(--dark-muted);
-  }
-  [data-theme="dark"] .navbar-custom {
-    background-color: #1e1e1e;
-    border-bottom-color: var(--dark-surface);
-  }
-  [data-theme="dark"] .navbar-custom .navbar-brand,
-  [data-theme="dark"] .navbar-custom .nav-link,
-  [data-theme="dark"] .navbar-custom .theme-toggle {
-    color: #e6e6e6;
   }
 </style>

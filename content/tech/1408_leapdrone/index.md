@@ -12,22 +12,14 @@ Recently I went to an event entitled 'NodeBots'. If you've ever heard of Node.js
  I took the NodeBots opportunity to get familiar with JavaScript, and use it to control a quadcopter. A quadcopter essentially being a miniature helicopter, with 4 rotors instead of the traditional set up of a main rotor and a tail. These four rotors are places at the corners of the 'drone' such that it can tilt in any direction to control pitch and yaw, and causing it to drift in the tilted direction.
  Note that when I use 'drone' above, I mean an unmanned aerial vehicle. The military uses much larger and deadlier 'drones' but the one I was playing with was the size of a garbage can lid and completely unarmed. Also note that 'unmanned' does not imply automated, since I was in fact controlling the drone with a 'Leap Motion'.
 
-
-
-| ![img](1A470673-BA94-42F2-8E6B-4A468A09A8A9.jpeg) |
-| ------------------------------------------------------------ |
-| Quadcopter drone used NodeBots event.                        |
+![Quadcopter drone used at the NodeBots event](1A470673-BA94-42F2-8E6B-4A468A09A8A9.jpeg "Quadcopter drone used at the NodeBots event.")
 
 ## Leap Motion
 
 One of the main components in this build was the Leap Motion.  The leap motion is a small devices about slightly larger than a Tic-Tac container, that can be used to detect orientation and pose of a user's hands.  Using a Leap Motion really feels like sometime recently we have slipped seamlessly into the future. It can detect a swipe, fist, count fingers, whatever I can think of. It's one problem is that it isn't too accurate. The accuracy is a bit shakey, and often it will jitters a finger out of sensing existence for a split second.  On top of that, since it is projecting a sensor upward, if my hands overlap it cannot figure out the orientation of my hands.
  Despite all of this, it worked perfectly fine for flying a drone. No finicky hand movements were required, no fingers need be counted. All that was needed was for the Leap Motion to track the orientation and rough position of the palm of my hand.
 
-
-
-| ![img](774CD5F7-4314-4C5C-85ED-B52A4E203932.jpeg) |
-| ------------------------------------------------------------ |
-| Example of Leap Motion(TM) detecting hand orientation and pose.  The Leap Motion hardware can be seen as the black box at the bottom of the image. |
+![Leap Motion detecting hand orientation and pose](774CD5F7-4314-4C5C-85ED-B52A4E203932.jpeg "Example of Leap Motion(TM) detecting hand orientation and pose. The Leap Motion hardware can be seen as the black box at the bottom of the image.")
 
 ## Controlling the Drone
 
@@ -43,9 +35,7 @@ I set up the following to control the drone:
 
 - The yaw is controlled by moving the right hand forward or backward relative to the left hand.
 
-| ![Diagram showing the controls used for the drone](hand_control.png) |
-| ------------------------------------------------------------ |
-| Diagram showing the controls used for the drone.  A leap motion would detect hand movements and convert them to commands for the drone. |
+![Diagram showing hand controls used for the drone](hand_control.png "Diagram showing the controls used for the drone. A Leap Motion detects hand movements and converts them to commands for the drone.")
 
 ## The Experience
 

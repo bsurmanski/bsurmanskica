@@ -21,41 +21,23 @@ All pictures were taken at  f/8, 1/1000s, ISO400, including the digital  control
  This means the analog histograms can be compared with each other fairly but the digital histogram has a different scale.
  All analog pictures were scanned with auto-exposure. The scanner  auto-mapped each RGB channel film densities to image minimum and  maximum.
 
-| ![img](digital.png) |
-| ------------------------------------------------------------ |
-| Digital Control (D5600, 35mm f/1.8G)                         |
+![Digital Control (Nikon D5600, 35mm f/1.8G)](digital.png "Digital Control (D5600, 35mm f/1.8G)")
 
-| ![img](102f_3m30s.png)|
-| ------------------------------------------------------------ |
-| 102℉, 3'30" Developer, 6'30" Blix  (Analog Control, recommended settings) |
+![Analog Control developed at 102℉ for 3′30″ developer and 6′30″ blix](102f_3m30s.png "102℉, 3′30″ Developer, 6′30″ Blix (Analog Control, recommended settings)")
 
-| ![img](76f_20m.png)|
-| ------------------------------------------------------------ |
-| 76℉ (Room Temperature), 20'00" Developer, 8'00" Blix. Note: no agitation |
+![Room temperature 76℉ for 20′00″ developer and 8′00″ blix, no agitation](76f_20m.png "76℉ (Room Temperature), 20′00″ Developer, 8′00″ Blix. Note: no agitation")
 
-| ![img](76f_20m-1781053566512-1.png) |
-| ------------------------------------------------------------ |
-| *Same as above with color correction                         |
+![Room temperature 76℉ result with digital color correction](76f_20m-1781053566512-1.png "*Same as above with color correction")
 
-| ![img](76f_20m_vigorous.png) |
-| ------------------------------------------------------------ |
-| 76℉ (Room Temperature), 20'00" Developer, 8'00" Blix. Note: constant agitation |
+![Room temperature 76℉ for 20′00″ developer and 8′00″ blix, constant agitation](76f_20m_vigorous.png "76℉ (Room Temperature), 20′00″ Developer, 8′00″ Blix. Note: constant agitation")
 
-| ![img](90f_3m45s.png) |
-| ------------------------------------------------------------ |
-| 90℉, 3'45" Developer, 3'45" Blix                             |
+![90℉ for 3′45″ developer and 3′45″ blix](90f_3m45s.png "90℉, 3′45″ Developer, 3′45″ Blix")
 
-| ![img](90f_8m30s.png) |
-| ------------------------------------------------------------ |
-| 90℉, 8'30" Developer, 8'30" Blix                             |
+![90℉ for 8′30″ developer and 8′30″ blix](90f_8m30s.png "90℉, 8′30″ Developer, 8′30″ Blix")
 
-| ![img](108f_4m.png) |
-| ------------------------------------------------------------ |
-| 108℉, 4'00" Developer, 6'00" Blix                            |
+![108℉ for 4′00″ developer and 6′00″ blix](108f_4m.png "108℉, 4′00″ Developer, 6′00″ Blix")
 
-| ![img](d76.png) |
-| ------------------------------------------------------------ |
-| Bonus: identical  Superia 400 slice developed in D76 black and white developer (single  use). This was using the recommended development time (7'00" I think)  and room temperature. |
+![Superia 400 slice developed in D76 black and white developer](d76.png "Bonus: identical Superia 400 slice developed in D76 black and white developer (single use). This was using the recommended development time (7′00″ I think) and room temperature.")
 
 Comparing the film photos against the digital photo, the digital image  is more vivid and has a higher contrast. The film photos have lifted  shadows. The film photos are bluer than the digital. All of the pictures are slightly under-exposed, perhaps my film camera metering is a bit  off. Going by the 'sunny-16 rule', these shots should all be about 1 ⅓  stops underexposed.
 
