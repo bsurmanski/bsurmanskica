@@ -14,5 +14,13 @@
     "url": "https://smw96.bsurmanski.ca/",
     "repo": "https://github.com/bsurmanski/smw96",
     "tags": ["SNES", "SRAM", "★96"]
+  },
+  {
+    "name": "Bighead's Adventure",
+    "category": "Game",
+    "description": "A 2011 pixel-art platformer reimplemented for the browser — get to the cake! Levels are decoded directly from PNG images, particles splatter permanently onto the map, and you can toggle between Classic and Xmas editions.",
+    "url": "/tools/bighead/",
+    "repo": "https://github.com/bsurmanski/bigheadAdventure",
+    "tags": ["Platformer", "HTML5 Canvas", "Classic & Xmas"]
   }
 ]
