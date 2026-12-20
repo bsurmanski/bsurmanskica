@@ -349,4 +349,66 @@
       height: 540px;
     }
   }
+
+  /* Who Ate My Cookies WebGL stage */
+  .cookies-stage {
+    max-width: 920px;
+  }
+  .cookies-canvas-wrap {
+    background: #000;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 920 / 720;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  }
+  #cookies-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: pointer;
+    outline: none;
+  }
+  .cookies-loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-family: monospace;
+    font-size: 1rem;
+  }
+  .cookies-stat-badge {
+    background-color: #212529;
+    color: #f8f9fa;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.45em 0.7em;
+  }
+  .cookies-hud-hint {
+    color: #555;
+  }
+  .cookies-touch-btn {
+    min-width: 54px;
+    min-height: 48px;
+    font-weight: 700;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  [data-theme="dark"] .cookies-canvas-wrap {
+    border-color: var(--dark-surface-active);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+  }
+  [data-theme="dark"] .cookies-stat-badge {
+    background-color: var(--dark-card-bg);
+    border: 1px solid var(--dark-surface);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .cookies-hud-hint {
+    color: var(--dark-muted);
+  }
 </style>

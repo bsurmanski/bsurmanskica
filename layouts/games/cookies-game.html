@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="cookies-stage mx-auto">
+        <div class="cookies-hud d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <div class="cookies-hud-stats d-flex flex-wrap align-items-center gap-2">
+            <span class="badge cookies-stat-badge">Size: <strong id="hud-size">0.10</strong></span>
+            <span class="badge cookies-stat-badge">Remaining: <strong id="hud-left">—</strong></span>
+            <span id="hud-boost" class="badge bg-warning text-dark" style="display: none;">⚡ Sugar Rush!</span>
+          </div>
+          <div id="hud-screen" class="small cookies-hud-hint">Loading game assets…</div>
+        </div>
+
+        <div class="cookies-canvas-wrap position-relative">
+          <canvas id="cookies-canvas"
+                  width="920"
+                  height="720"
+                  tabindex="0"
+                  data-assets-base="{{ "games/who-ate-my-cookies/" | relURL }}"
+                  aria-label="Who Ate My Cookies? WebGL Game Canvas"></canvas>
+          <div id="cookies-status" class="cookies-loading-overlay">Loading models, textures &amp; audio…</div>
+        </div>
+
+        <div class="cookies-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-cookies-mute" class="btn btn-sm btn-outline-secondary social-btn">🔊 Sound: On</button>
+            <button type="button" id="btn-cookies-wiggle" class="btn btn-sm btn-outline-secondary social-btn">〰️ Wiggle: On</button>
+            <button type="button" id="btn-cookies-crazy" class="btn btn-sm btn-outline-secondary social-btn">🌀 Crazy (X)</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-cookies-restart" class="btn btn-sm btn-outline-secondary social-btn">↻ Restart</button>
+            <button type="button" id="btn-cookies-fullscreen" class="btn btn-sm btn-outline-secondary social-btn">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="cookies-touch-controls d-md-none mt-3">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <div class="d-flex gap-2">
+              <button type="button" id="touch-left" class="btn btn-secondary cookies-touch-btn" aria-label="Turn Left">◀</button>
+              <button type="button" id="touch-up" class="btn btn-primary cookies-touch-btn" aria-label="Move Forward">▲</button>
+              <button type="button" id="touch-right" class="btn btn-secondary cookies-touch-btn" aria-label="Turn Right">▶</button>
+            </div>
+            <button type="button" id="touch-action" class="btn btn-success cookies-touch-btn px-3">START / SPACE</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="blog-post mt-4">
+        {{ .Content }}
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ "games/who-ate-my-cookies/game.js" | relURL }}" defer></script>
+{{ end }}
