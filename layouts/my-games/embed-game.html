@@ -3,13 +3,13 @@
   <div class="row justify-content-center">
     <div class="col-lg-10">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-        <a href="/tools/" class="btn tool-repo-btn">&larr; All Tools</a>
+        <a href="/my-games/" class="btn tool-repo-btn">&larr; All My Games</a>
         <div class="d-flex align-items-center gap-2">
           {{ with .Params.standaloneUrl }}
-          <a href="{{ . }}" target="_blank" rel="noopener" class="btn tool-launch-btn">Open Full Page &#8599;</a>
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-launch-btn">Open Full Page &#8599;</a>
           {{ end }}
           {{ with .Params.repoUrl }}
-          <a href="{{ . }}" target="_blank" rel="noopener" class="btn tool-repo-btn">GitHub</a>
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
           {{ end }}
         </div>
       </div>

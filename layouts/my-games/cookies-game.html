@@ -4,6 +4,18 @@
     <div class="col-lg-10">
 
       <div class="cookies-stage mx-auto">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <a href="/my-games/" class="btn tool-repo-btn">&larr; All My Games</a>
+          <div class="d-flex align-items-center gap-2">
+            {{ with .Params.itchioUrl }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">Itch.io</a>
+            {{ end }}
+            {{ with .Params.repoUrl }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
+            {{ end }}
+          </div>
+        </div>
+
         <div class="cookies-hud d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
           <div class="cookies-hud-stats d-flex flex-wrap align-items-center gap-2">
             <span class="badge cookies-stat-badge">Size: <strong id="hud-size">0.10</strong></span>

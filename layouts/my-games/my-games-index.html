@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $games := hugo.Data.my_games -}}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row">
+    <div class="col-lg-12">
+      {{ with .Content }}
+      <div class="mb-3">{{ . }}</div>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="row">
+    {{ range $game := $games }}
+    <div class="col-md-6 mb-4">
+      <div class="card tool-card h-100 shadow-sm d-flex flex-column">
+        <div class="card-body d-flex flex-column flex-grow-1 p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            {{ with $game.category }}
+            <span class="badge tool-category-badge">{{ . }}</span>
+            {{ end }}
+            <span class="tool-host-label">{{ if hasPrefix $game.url "/" }}bsurmanski.ca{{ strings.TrimSuffix "/" $game.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $game.url }}{{ end }}</span>
+          </div>
+
+          <h3 class="card-title mt-1 mb-2 fw-bold fs-4">
+            <a class="tool-title-link" href="{{ $game.url }}">{{ $game.name }}</a>
+          </h3>
+
+          <p class="tool-description flex-grow-1">{{ $game.description }}</p>
+
+          {{ with $game.tags }}
+          <div class="d-flex flex-wrap gap-1 mb-3">
+            {{ range . }}
+            <span class="tool-tag">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ end }}
+
+          <div class="d-flex align-items-center flex-wrap gap-2 mt-auto pt-2">
+            <a href="{{ $game.url }}" class="btn tool-launch-btn">Play Game &rarr;</a>
+            {{ with $game.repo }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
+            {{ end }}
+            {{ with $game.itchio }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">Itch.io</a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

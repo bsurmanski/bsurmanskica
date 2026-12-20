@@ -14,21 +14,5 @@
     "url": "https://smw96.bsurmanski.ca/",
     "repo": "https://github.com/bsurmanski/smw96",
     "tags": ["SNES", "SRAM", "★96"]
-  },
-  {
-    "name": "Bighead's Adventure",
-    "category": "Game",
-    "description": "A 2011 pixel-art platformer reimplemented for the browser — get to the cake! Levels are decoded directly from PNG images, particles splatter permanently onto the map, and you can toggle between Classic and Xmas editions.",
-    "url": "/tools/bighead/",
-    "repo": "https://github.com/bsurmanski/bigheadAdventure",
-    "tags": ["Platformer", "HTML5 Canvas", "Classic & Xmas"]
-  },
-  {
-    "name": "Who Ate My Cookies?",
-    "category": "Game",
-    "description": "Global Game Jam 2015 retro 3D game ported from Owl and Rust to native WebGL + Web Audio. Hop around the living room eating things smaller than you to grow larger until you find your cookies — using all original Blender .mdl meshes, shaders, and sfxr sounds.",
-    "url": "/games/who-ate-my-cookies/",
-    "repo": "https://github.com/bsurmanski/cookies_rs",
-    "tags": ["GGJ15", "WebGL", "3D Retro"]
   }
 ]

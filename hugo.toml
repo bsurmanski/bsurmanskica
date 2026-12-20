@@ -49,14 +49,14 @@ enableGitInfo = true
     identifier = "gaming"
 
 [[menu.main]]
-    name = "Micro Reviews"
-    url = "/games/"
+    name = "My Games"
+    url = "/my-games/"
     parent = "gaming"
     weight = 10
 
 [[menu.main]]
-    name = "Who Ate My Cookies?"
-    url = "/games/who-ate-my-cookies/"
+    name = "Game Log"
+    url = "/games/"
     parent = "gaming"
     weight = 20
 

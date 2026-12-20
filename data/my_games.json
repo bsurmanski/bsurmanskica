@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Who Ate My Cookies?",
+    "category": "GGJ 2015",
+    "description": "Global Game Jam 2015 retro 3D game ported from Owl and Rust to native WebGL + Web Audio. Hop around the living room eating things smaller than you to grow larger until you find your cookies — using all original Blender .mdl meshes, shaders, and sfxr sounds.",
+    "url": "/my-games/who-ate-my-cookies/",
+    "repo": "https://github.com/bsurmanski/cookies_rs",
+    "itchio": "https://bsurmanski.itch.io/who-ate-my-cookies-ggj15",
+    "tags": ["3D Retro", "WebGL", "Web Audio", "GGJ15"]
+  },
+  {
+    "name": "Bighead's Adventure",
+    "category": "2011 Platformer",
+    "description": "A 2011 pixel-art platformer reimplemented for the browser — get to the cake! Levels are decoded directly from PNG images, particles splatter permanently onto the map, and you can toggle between Classic and Xmas editions.",
+    "url": "/my-games/bighead/",
+    "repo": "https://github.com/bsurmanski/bigheadAdventure",
+    "tags": ["Platformer", "HTML5 Canvas", "Classic & Xmas"]
+  }
+]
