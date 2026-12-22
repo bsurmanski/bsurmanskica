@@ -1,0 +1,200 @@
+{{ define "main" }}
+{{- $pag := .Paginate (partial "func/list-pages.html" .) -}}
+{{- $games := hugo.Data.games -}}
+{{- $tools := hugo.Data.tools -}}
+{{- $myGames := hugo.Data.my_games -}}
+
+{{- /* Sort completed games newest-first (supports both M/D/YY and M/D/YYYY) */ -}}
+{{- $datedGames := slice -}}
+{{- range $idx, $g := $games -}}
+  {{- $sortKey := 0 -}}
+  {{- with $g.date -}}
+    {{- $parts := split (strings.TrimSpace .) "/" -}}
+    {{- if eq (len $parts) 3 -}}
+      {{- $m := int (strings.TrimLeft "0" (index $parts 0) | default "0") -}}
+      {{- $d := int (strings.TrimLeft "0" (index $parts 1) | default "0") -}}
+      {{- $y := int (strings.TrimLeft "0" (index $parts 2) | default "0") -}}
+      {{- if and (gt $y 0) (lt $y 100) }}{{ $y = add $y 2000 }}{{ end -}}
+      {{- $sortKey = add (mul $y 10000) (add (mul $m 100) $d) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $datedGames = $datedGames | append (dict "game" $g "sortKey" $sortKey "idx" $idx) -}}
+{{- end -}}
+{{- $recentGames := first 4 (sort (sort $datedGames "idx" "desc") "sortKey" "desc") -}}
+
+<div role="main" class="container">
+  <div class="row">
+    <div class="col-md-10 offset-md-1">
+
+      {{ if eq $pag.PageNumber 1 }}
+        {{/* 1. Compact "Now" Strip */}}
+        {{ with .Params.now }}
+        <section class="home-now-strip mb-5" aria-label="Currently">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="home-now-eyebrow">Currently{{ with .updated }} &middot; {{ . }}{{ end }}</span>
+            {{ with .location }}
+            <span class="home-now-location">{{ . }}</span>
+            {{ end }}
+          </div>
+          <div class="row g-3">
+            {{ range .items }}
+            <div class="col-md-4 home-now-item">
+              <strong>{{ .label }}:</strong> {{ .text }}
+            </div>
+            {{ end }}
+          </div>
+        </section>
+        {{ end }}
+
+        {{/* 2. Interactive Projects & Playable Games */}}
+        {{ if or $tools $myGames }}
+        <section class="home-hub-section mb-5" aria-labelledby="home-projects-heading">
+          <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+            <div>
+              <h2 id="home-projects-heading" class="home-section-title">Interactive Projects &amp; Games</h2>
+              <p class="home-section-sub mb-0">Client-side web utilities and playable retro ports &mdash; runs 100% in your browser.</p>
+            </div>
+            <div class="home-section-links d-flex align-items-center gap-3">
+              <a href="/tools/">All Tools &rarr;</a>
+              <a href="/my-games/">My Games &rarr;</a>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            {{ range $tool := $tools }}
+            <div class="col-md-6">
+              <div class="card tool-card h-100 shadow-sm d-flex flex-column">
+                <div class="card-body d-flex flex-column flex-grow-1 p-3 p-sm-4">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="badge tool-category-badge">Tool{{ with $tool.category }} &middot; {{ . }}{{ end }}</span>
+                    <span class="tool-host-label">{{ if hasPrefix $tool.url "/" }}bsurmanski.ca{{ strings.TrimSuffix "/" $tool.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $tool.url }}{{ end }}</span>
+                  </div>
+                  <h3 class="card-title mt-1 mb-2 fw-bold fs-5">
+                    <a class="tool-title-link" href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $tool.name }}</a>
+                  </h3>
+                  <p class="tool-description flex-grow-1 mb-3">{{ $tool.description }}</p>
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-auto">
+                    <div class="d-flex flex-wrap gap-1">
+                      {{ range first 3 $tool.tags }}
+                      <span class="tool-tag">{{ . }}</span>
+                      {{ end }}
+                    </div>
+                    <a href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn tool-launch-btn btn-sm">Open Tool &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {{ end }}
+
+            {{ range $game := $myGames }}
+            <div class="col-md-6">
+              <div class="card tool-card h-100 shadow-sm d-flex flex-column">
+                <div class="card-body d-flex flex-column flex-grow-1 p-3 p-sm-4">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="badge tool-category-badge">Playable{{ with $game.category }} &middot; {{ . }}{{ end }}</span>
+                    <span class="tool-host-label">{{ if hasPrefix $game.url "/" }}bsurmanski.ca{{ strings.TrimSuffix "/" $game.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $game.url }}{{ end }}</span>
+                  </div>
+                  <h3 class="card-title mt-1 mb-2 fw-bold fs-5">
+                    <a class="tool-title-link" href="{{ $game.url }}">{{ $game.name }}</a>
+                  </h3>
+                  <p class="tool-description flex-grow-1 mb-3">{{ $game.description }}</p>
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-auto">
+                    <div class="d-flex flex-wrap gap-1">
+                      {{ range first 3 $game.tags }}
+                      <span class="tool-tag">{{ . }}</span>
+                      {{ end }}
+                    </div>
+                    <a href="{{ $game.url }}" class="btn tool-launch-btn btn-sm">Play Game &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </section>
+        {{ end }}
+
+        {{/* 3. Recently Beaten Shelf */}}
+        {{ if $recentGames }}
+        <section class="home-hub-section mb-5" aria-labelledby="home-beaten-heading">
+          <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+            <div>
+              <h2 id="home-beaten-heading" class="home-section-title">Recently Beaten</h2>
+              <p class="home-section-sub mb-0">Latest completions from my {{ len $games }}-game log.</p>
+            </div>
+            <div class="home-section-links">
+              <a href="/games/">Full Game Log ({{ len $games }}) &rarr;</a>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            {{ range $item := $recentGames }}
+              {{- $g := $item.game -}}
+              <div class="col-6 col-md-3">
+                <a href="/games/" class="home-mini-game-link text-decoration-none d-block h-100">
+                  <div class="card game-card home-mini-game-card h-100 shadow-sm d-flex flex-column">
+                    <div class="game-boxart home-mini-boxart">
+                      {{ if $g.image }}
+                        <img src="{{ $g.image | relURL }}" alt="{{ $g.title }} Box Art" loading="lazy" decoding="async">
+                      {{ else }}
+                        <div class="game-boxart-missing">[No Box Art]</div>
+                      {{ end }}
+                      {{ with $g.system }}
+                      <span class="badge game-system-badge">{{ . }}</span>
+                      {{ end }}
+                    </div>
+                    <div class="card-body p-2 p-sm-3 d-flex flex-column justify-content-between flex-grow-1">
+                      <div>
+                        <h3 class="home-mini-game-title mb-1">{{ $g.title }}</h3>
+                        <div class="game-rating home-mini-rating mb-1">
+                          {{ if gt ($g.rating | default 0) 0 }}
+                            {{- $r := float $g.rating -}}
+                            &#9733; {{ if eq $r (math.Floor $r) }}{{ int $r }}{{ else }}{{ $r }}{{ end }}/10
+                          {{ else }}
+                            <span class="game-unrated">Unrated</span>
+                          {{ end }}
+                        </div>
+                      </div>
+                      {{ with $g.date }}
+                      <div class="home-mini-date">{{ . }}</div>
+                      {{ end }}
+                    </div>
+                  </div>
+                </a>
+              </div>
+            {{ end }}
+          </div>
+        </section>
+        {{ end }}
+      {{ end }}
+
+      {{ with .Content }}
+        <div class="content-section mb-4">
+          {{ . }}
+        </div>
+      {{ end }}
+
+      {{/* 4. Writing Archive */}}
+      <section aria-labelledby="home-writing-heading">
+        <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+          <h2 id="home-writing-heading" class="home-section-title">Writing</h2>
+          <div class="home-section-links d-flex align-items-center gap-3">
+            <a href="/photography/">Photography</a>
+            <a href="/tech/">Tech</a>
+          </div>
+        </div>
+
+        <div class="posts-list">
+          {{ range $pag.Pages }}
+            {{ partial "post_preview" . }}
+          {{ end }}
+        </div>
+
+        {{ partial "paginator.html" . }}
+      </section>
+
+    </div>
+  </div>
+  {{ partial "toc.html" . }}
+</div>
+{{ end }}
