@@ -459,19 +459,30 @@
   }
 
   // Keyboard controls
-  window.addEventListener('keydown', (e) => {
+  function isScrollKey(e) {
+    return ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code) ||
+      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Spacebar'].includes(e.key) ||
+      e.keyCode === 32;
+  }
+  function isEditableFocused() {
     const tag = document.activeElement ? document.activeElement.tagName : '';
-    const isGameKey = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code) ||
-      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key);
-    if (isGameKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+    return ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+  }
+  window.addEventListener('keydown', (e) => {
+    if (isScrollKey(e) && !isEditableFocused()) {
       e.preventDefault();
     }
     keys[e.code] = true;
-    if (e.key === ' ') keys['Space'] = true;
-  }, { passive: false });
+    if (e.key === ' ' || e.keyCode === 32) keys['Space'] = true;
+  }, { capture: true, passive: false });
+  window.addEventListener('keypress', (e) => {
+    if (isScrollKey(e) && !isEditableFocused()) {
+      e.preventDefault();
+    }
+  }, { capture: true, passive: false });
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;
-    if (e.key === ' ') keys['Space'] = false;
+    if (e.key === ' ' || e.keyCode === 32) keys['Space'] = false;
   });
 
   canvas.addEventListener('click', () => {

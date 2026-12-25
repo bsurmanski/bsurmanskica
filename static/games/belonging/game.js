@@ -733,11 +733,18 @@
     }
   }
 
+  window.addEventListener('keypress', (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if ((e.code === 'Space' || e.key === ' ' || e.keyCode === 32) && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+      e.preventDefault();
+    }
+  }, { capture: true, passive: false });
+
   window.addEventListener('keydown', (e) => {
     if (!state) return;
     const tag = document.activeElement ? document.activeElement.tagName : '';
     const isGameKey = ['ArrowUp', 'ArrowDown', 'Space', 'Enter'].includes(e.code) ||
-      ['ArrowUp', 'ArrowDown', ' ', 'Enter'].includes(e.key);
+      ['ArrowUp', 'ArrowDown', ' ', 'Spacebar', 'Enter'].includes(e.key) || e.keyCode === 32;
     if (isGameKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
       e.preventDefault();
     }
