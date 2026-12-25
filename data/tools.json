@@ -14,5 +14,13 @@
     "url": "https://smw96.bsurmanski.ca/",
     "repo": "https://github.com/bsurmanski/smw96",
     "tags": ["SNES", "SRAM", "★96"]
+  },
+  {
+    "name": "Generative Sketchbook",
+    "category": "Procedural Graphics",
+    "description": "Interactive browser gallery porting seven 2011 C & SDL software-rendering experiments: fractal Tree Tracer, Cellular Fire, packed-int Fire Plasma, Voronoi Tectonic Plates, Diamond-Square Terrain, Polar Planet Rings, and Conway's Life.",
+    "url": "/tools/generative-sketchbook/",
+    "repo": "https://github.com/bsurmanski/SDLDemos",
+    "tags": ["HTML5 Canvas", "Procedural", "C/SDL Ports"]
   }
 ]

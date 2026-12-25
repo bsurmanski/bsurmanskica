@@ -1,0 +1,52 @@
+{{ define "main" }}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="game-stage-4x3 mx-auto">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <a href="/tools/" class="btn tool-repo-btn">&larr; All Tools</a>
+          <div class="d-flex align-items-center gap-2">
+            <a id="sketch-repo" href="https://github.com/bsurmanski/SDLDemos" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">Source on GitHub</a>
+          </div>
+        </div>
+
+        <div id="sketch-tabs" class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Generative sketches"></div>
+
+        <div class="sketch-meta-bar mb-2">
+          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+            <strong id="sketch-title">Tree Tracer (Dec 2011)</strong>
+            <span id="sketch-hint" class="small cookies-hud-hint"></span>
+          </div>
+          <p id="sketch-desc" class="small cookies-hud-hint mb-0 mt-1"></p>
+        </div>
+
+        <div class="game-canvas-wrap game-canvas-4x3 position-relative">
+          <canvas id="sketch-canvas"
+                  width="640"
+                  height="480"
+                  aria-label="Generative Sketchbook Canvas"></canvas>
+        </div>
+
+        <div class="sketch-panel mt-2 p-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div id="sketch-controls" class="d-flex flex-wrap align-items-center gap-3"></div>
+            <div class="d-flex flex-wrap gap-2 ms-auto">
+              <button type="button" id="btn-sketch-pause" class="btn btn-sm btn-outline-secondary social-btn">⏸ Pause</button>
+              <button type="button" id="btn-sketch-reset" class="btn btn-sm btn-outline-secondary social-btn">↻ Regenerate</button>
+              <button type="button" id="btn-sketch-save" class="btn btn-sm btn-outline-secondary social-btn">💾 Save PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <article class="blog-post mt-4">
+        {{ .Content }}
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ "tools/generative-sketchbook/sketchbook.js" | relURL }}" defer></script>
+{{ end }}

@@ -525,4 +525,133 @@
   [data-theme="dark"] .home-mini-game-link:hover .home-mini-game-card {
     border-color: #e5933a;
   }
+
+  /* 4:3 Retro Game Stages (GGJ ports & Sketchbook) */
+  .game-stage-4x3 {
+    max-width: 840px;
+  }
+  .game-canvas-wrap {
+    background: #000;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  }
+  .game-canvas-4x3 {
+    aspect-ratio: 4 / 3;
+  }
+  #game-canvas,
+  #sketch-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: pointer;
+    outline: none;
+  }
+  [data-theme="dark"] .game-canvas-wrap {
+    border-color: var(--dark-surface-active);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Generative Sketchbook UI */
+  .sketch-tab-btn {
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    color: #343a40;
+    font-weight: 600;
+    font-size: 0.82rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+  }
+  .sketch-tab-btn:hover {
+    background-color: #e9ecef;
+    color: #212529;
+  }
+  .sketch-tab-btn.active {
+    background-color: #d98200;
+    border-color: #d98200;
+    color: #fff;
+  }
+  .sketch-panel {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+  }
+  .sketch-control-label {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sketch-range {
+    width: 96px;
+  }
+  .sketch-control-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-width: 2.2rem;
+    text-align: right;
+    color: #555;
+  }
+  .sketch-select {
+    width: auto;
+    font-size: 0.82rem;
+  }
+
+  [data-theme="dark"] .sketch-tab-btn {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-surface-active);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .sketch-tab-btn:hover {
+    background-color: var(--dark-surface);
+  }
+  [data-theme="dark"] .sketch-tab-btn.active {
+    background-color: #e5933a;
+    border-color: #e5933a;
+    color: #181410;
+  }
+  [data-theme="dark"] .sketch-panel {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-surface);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .sketch-control-val {
+    color: var(--dark-muted);
+  }
+
+  /* Homepage "More playable games" pill bar */
+  .home-more-games-label {
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    color: #666;
+  }
+  .home-more-game-pill {
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #343a40;
+    text-decoration: none;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .home-more-game-pill:hover {
+    border-color: #d98200;
+    color: #b86d00;
+    text-decoration: none;
+  }
+  [data-theme="dark"] .home-more-games-label {
+    color: var(--dark-muted);
+  }
+  [data-theme="dark"] .home-more-game-pill {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-surface);
+    color: var(--dark-fg);
+  }
+  [data-theme="dark"] .home-more-game-pill:hover {
+    border-color: #e5933a;
+    color: #f6b93b;
+  }
 </style>

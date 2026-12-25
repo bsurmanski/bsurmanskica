@@ -1,5 +1,21 @@
 [
   {
+    "name": "Belonging",
+    "category": "GGJ 2019",
+    "description": "Global Game Jam 2019 life-sim across North America ported from Rust + OpenGL to native WebGL. Manage your focus from age 0 to 75, balance belonging, purpose, pride, and relaxation, and decide whether to stay put or fly to a new city.",
+    "url": "/my-games/belonging/",
+    "repo": "https://github.com/bsurmanski/ggj2019",
+    "tags": ["Life Sim", "WebGL", "GGJ19"]
+  },
+  {
+    "name": "Conway on Mars",
+    "category": "GGJ 2016",
+    "description": "Global Game Jam 2016 3D exploration game (with J. Sharf) ported from C++ + OpenGL to WebGL & Web Audio. Wander a low-res spherical Mars covered in a live 80×80 Conway's Game of Life forest beneath orbiting moons to find the ship at the South Pole.",
+    "url": "/my-games/conway-on-mars/",
+    "repo": "https://github.com/bsurmanski/ggj2016",
+    "tags": ["3D Retro", "WebGL", "Game of Life", "GGJ16"]
+  },
+  {
     "name": "Who Ate My Cookies?",
     "category": "GGJ 2015",
     "description": "Global Game Jam 2015 retro 3D game ported from Owl and Rust to native WebGL + Web Audio. Hop around the living room eating things smaller than you to grow larger until you find your cookies — using all original Blender .mdl meshes, shaders, and sfxr sounds.",
@@ -7,6 +23,22 @@
     "repo": "https://github.com/bsurmanski/cookies_rs",
     "itchio": "https://bsurmanski.itch.io/who-ate-my-cookies-ggj15",
     "tags": ["3D Retro", "WebGL", "Web Audio", "GGJ15"]
+  },
+  {
+    "name": "Fly, You Silly Hungry Owl",
+    "category": "GGJ 2014",
+    "description": "Global Game Jam 2014 arcade survival game ported from Owl (wlc) + SDL to HTML5 Canvas. Hunt mice in a pitch-black forest with burning owl pellets — the hungrier you get, the wider your night-vision halo expands.",
+    "url": "/my-games/silly-hungry-owl/",
+    "repo": "https://github.com/bsurmanski/GGJ2014",
+    "tags": ["Arcade", "Dynamic Lighting", "HTML5 Canvas", "GGJ14"]
+  },
+  {
+    "name": "Surveillance",
+    "category": "GGJ 2012",
+    "description": "Global Game Jam 2012 Ouroboros experiment ported from C + SDL to HTML5 Canvas. Hatch from an egg on a fractal-noise planet and reincarnate across scales — Ant, Bee, Snake, Man, Elephant — zooming out 8× with every rebirth.",
+    "url": "/my-games/surveillance/",
+    "repo": "https://github.com/bsurmanski/GGJ2012",
+    "tags": ["Experimental", "Procedural Planet", "HTML5 Canvas", "GGJ12"]
   },
   {
     "name": "Bighead's Adventure",

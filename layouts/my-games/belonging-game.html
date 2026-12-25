@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="container" role="main" style="padding-top: 10px;">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="game-stage-4x3 mx-auto">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <a href="/my-games/" class="btn tool-repo-btn">&larr; All My Games</a>
+          <div class="d-flex align-items-center gap-2">
+            {{ with .Params.repoUrl }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
+            {{ end }}
+          </div>
+        </div>
+
+        <div class="cookies-hud d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <div class="cookies-hud-stats d-flex flex-wrap align-items-center gap-2">
+            <span class="badge cookies-stat-badge">Age: <strong id="hud-age">0</strong></span>
+            <span class="badge cookies-stat-badge">Home: <strong id="hud-home">Toronto</strong></span>
+            <span class="badge cookies-stat-badge">Focus: <strong id="hud-focus">Play</strong></span>
+          </div>
+          <div id="hud-hint" class="small cookies-hud-hint">Loading map &amp; shaders…</div>
+        </div>
+
+        <div class="game-canvas-wrap game-canvas-4x3 position-relative">
+          <canvas id="game-canvas"
+                  width="960"
+                  height="720"
+                  tabindex="0"
+                  data-assets-base="{{ "games/belonging/" | relURL }}"
+                  aria-label="Belonging (GGJ 2019) WebGL Game Canvas"></canvas>
+          <div id="game-status" class="cookies-loading-overlay">Loading map, sprites &amp; WebGL shaders…</div>
+        </div>
+
+        <div class="cookies-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-pause" class="btn btn-sm btn-outline-secondary social-btn">⏸ Pause</button>
+            <button type="button" id="btn-speed" class="btn btn-sm btn-outline-secondary social-btn">⏩ Speed: 1×</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-restart" class="btn btn-sm btn-outline-secondary social-btn">↻ Restart</button>
+            <button type="button" id="btn-fullscreen" class="btn btn-sm btn-outline-secondary social-btn">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="cookies-touch-controls d-md-none mt-3">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <div class="d-flex gap-2">
+              <button type="button" id="touch-up" class="btn btn-secondary cookies-touch-btn" aria-label="Up">▲</button>
+              <button type="button" id="touch-down" class="btn btn-secondary cookies-touch-btn" aria-label="Down">▼</button>
+            </div>
+            <button type="button" id="touch-ok" class="btn btn-success cookies-touch-btn px-3">SELECT / START</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="blog-post mt-4">
+        {{ .Content }}
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ "games/belonging/game.js" | relURL }}" defer></script>
+{{ end }}
