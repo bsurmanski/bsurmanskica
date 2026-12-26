@@ -1,0 +1,61 @@
+{{ define "main" }}
+<div class="wrap" style="padding-bottom: 3.5rem;">
+  <header class="page-head">
+    <p class="eyebrow">Ludum Dare 30 &middot; 2014</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="stage-wrap">
+    <div class="stage-top-bar">
+      <a href="/my-games/" class="btn btn-sm">&larr; All My Games</a>
+      <div class="btn-group">
+        {{ with .Params.repoUrl }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="stage-hud">
+      <div class="stage-stats">
+        <span class="stat-badge">Distance: <strong id="hud-dist">0 blocks</strong></span>
+        <span class="stat-badge">Best: <strong id="hud-best">0</strong></span>
+        <span class="stat-badge">Gravity: <strong id="hud-zone">Title</strong></span>
+      </div>
+      <div id="hud-hint" class="stage-hint">Loading chunks…</div>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="game-canvas"
+              width="640"
+              height="480"
+              tabindex="0"
+              data-assets-base="{{ "games/wet-dry-land/" | relURL }}"
+              aria-label="Wet-Dry Land (Ludum Dare 30) Game Canvas"></canvas>
+      <div id="game-status" class="stage-loading">Loading PNG level chunks &amp; sprites…</div>
+    </div>
+
+    <div class="stage-toolbar">
+      <div class="stage-hint">Dive into the lake to flip gravity upside-down and run along floating debris!</div>
+      <div class="btn-group">
+        <button type="button" id="btn-restart" class="btn btn-sm">↻ Restart</button>
+        <button type="button" id="btn-fullscreen" class="btn btn-sm">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="touch-bar">
+      <div class="btn-group">
+        <button type="button" id="touch-left" class="btn touch-btn" aria-label="Run Left">◀</button>
+        <button type="button" id="touch-right" class="btn touch-btn" aria-label="Run Right">▶</button>
+      </div>
+      <button type="button" id="touch-jump" class="btn btn-primary touch-btn">JUMP / START</button>
+    </div>
+  </div>
+
+  <article class="prose">
+    {{ .Content }}
+  </article>
+</div>
+
+<script src="{{ "games/wet-dry-land/game.js" | relURL }}" defer></script>
+{{ end }}

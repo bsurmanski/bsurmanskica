@@ -162,6 +162,221 @@
           c.fillRect((px + 8) | 0, (py + 4) | 0, 2, 2);
         },
       });
+    } else if (kind === 'ld30') {
+      let t = 0;
+      const splashes = [];
+      const waterY = Math.round(H * 0.54);
+      const blocks = [
+        { x: 40, y: waterY - 26, w: 54, h: 14, spike: 18 },
+        { x: 126, y: waterY + 26, w: 62, h: 14, spike: 26 },
+        { x: 215, y: waterY - 34, w: 52, h: 14, spike: -1 },
+        { x: 295, y: waterY + 18, w: 58, h: 14, spike: 14 },
+      ];
+      let prevUnderwater = false;
+      runners.push({
+        cv,
+        step() {
+          t += 0.032;
+          // Volcanic twilight sky
+          c.fillStyle = '#23171d';
+          c.fillRect(0, 0, W, waterY);
+          c.fillStyle = '#3b2126';
+          c.fillRect(0, waterY - 26, W, 26);
+
+          // Distant volcanic peaks
+          c.fillStyle = '#191115';
+          for (let i = 0; i < 6; i++) {
+            const mx = ((i * 58 - (t * 10) % 58) + W + 58) % (W + 58) - 58;
+            c.beginPath();
+            c.moveTo(mx, waterY);
+            c.lineTo(mx + 26, waterY - 34 - (i % 2) * 12);
+            c.lineTo(mx + 56, waterY);
+            c.fill();
+          }
+
+          // Deep underwater backdrop
+          c.fillStyle = '#0d2236';
+          c.fillRect(0, waterY, W, H - waterY);
+
+          // Scrolling PNG-chunk rock platforms + red spikes
+          const scroll = (t * 28) % 340;
+          for (const b of blocks) {
+            for (const offset of [0, 340]) {
+              const bx = b.x - scroll + offset;
+              if (bx + b.w < -10 || bx > W + 10) continue;
+              c.fillStyle = '#181a1c';
+              c.fillRect(bx | 0, b.y | 0, b.w, b.h);
+              c.fillStyle = '#383d42';
+              c.fillRect(bx | 0, b.y | 0, b.w, 3);
+              if (b.spike >= 0) {
+                const sx = (bx + b.spike) | 0;
+                const sy = b.y < waterY ? b.y - 6 : b.y + b.h;
+                c.fillStyle = '#d9483b';
+                c.fillRect(sx, sy, 6, 6);
+                c.fillStyle = '#ff8b7b';
+                c.fillRect(sx + 2, sy + 1, 2, 3);
+              }
+            }
+          }
+
+          // Player diving across the waterline (inverted gravity underwater)
+          const px = Math.round(W * 0.48);
+          const py = waterY + Math.sin(t * 1.45) * 34;
+          const underwater = py >= waterY;
+          if (underwater !== prevUnderwater) {
+            prevUnderwater = underwater;
+            for (let k = 0; k < 10; k++) {
+              splashes.push({
+                x: px + (Math.random() - 0.5) * 10,
+                y: waterY,
+                vx: (Math.random() - 0.5) * 1.8 - 0.4,
+                vy: (underwater ? -1 : 1) * (0.7 + Math.random() * 1.6),
+                life: 24 + Math.random() * 14,
+              });
+            }
+          }
+
+          // Runner sprite (upright in air, flipped underwater)
+          c.fillStyle = underwater ? '#89e0ff' : '#f2d399';
+          c.fillRect(px - 4, (py - 6) | 0, 8, 12);
+          c.fillStyle = '#d8643a';
+          c.fillRect(px - 4, (underwater ? py + 2 : py - 6) | 0, 8, 4);
+
+          // Translucent shimmering water surface overlay
+          c.fillStyle = 'rgba(46, 134, 206, 0.34)';
+          c.fillRect(0, waterY, W, H - waterY);
+          c.fillStyle = 'rgba(155, 222, 255, 0.72)';
+          for (let wx = 0; wx < W; wx += 4) {
+            const wy = waterY + Math.sin(wx * 0.08 + t * 3.4) * 1.8;
+            c.fillRect(wx, wy | 0, 4, 2);
+          }
+
+          // Splash pixels
+          for (let i = splashes.length - 1; i >= 0; i--) {
+            const s = splashes[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += (s.y < waterY ? 0.07 : -0.07);
+            s.life--;
+            c.fillStyle = `rgba(190, 236, 255, ${Math.max(0, s.life / 36)})`;
+            c.fillRect(s.x | 0, s.y | 0, 2, 2);
+            if (s.life <= 0) splashes.splice(i, 1);
+          }
+
+          // Chasing red spike Killwall on the left edge
+          const wallX = 12 + Math.sin(t * 2.1) * 3;
+          c.fillStyle = '#240b0e';
+          c.fillRect(0, 0, wallX | 0, H);
+          c.fillStyle = '#e04238';
+          for (let ky = 4; ky < H; ky += 12) {
+            c.fillRect(wallX | 0, ky, 5, 6);
+            c.fillRect((wallX + 5) | 0, ky + 2, 3, 2);
+          }
+        },
+      });
+    } else if (kind === 'ship8') {
+      const stars = Array.from({ length: 48 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        v: 0.4 + Math.random() * 1.5,
+      }));
+      const bullets = [];
+      const enemies = Array.from({ length: 6 }, (_, i) => ({
+        x: 34 + i * 34,
+        y: 26 + (i % 2) * 16,
+        phase: i * 0.9,
+        kind: i % 3,
+      }));
+      const pops = [];
+      let t = 0;
+      let fireCd = 0;
+      runners.push({
+        cv,
+        step() {
+          t += 0.04;
+          c.fillStyle = '#07090f';
+          c.fillRect(0, 0, W, H);
+
+          // Scrolling starfield
+          for (const s of stars) {
+            s.y += s.v;
+            if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
+            c.fillStyle = s.v > 1.2 ? 'rgba(220,235,255,0.85)' : 'rgba(130,155,195,0.5)';
+            c.fillRect(s.x | 0, s.y | 0, s.v > 1.3 ? 2 : 1, s.v > 1.3 ? 2 : 1);
+          }
+
+          // Player Ship8 weaving along the bottom
+          const sx = W * 0.5 + Math.sin(t * 0.95) * (W * 0.34);
+          const sy = H - 24;
+
+          if (--fireCd <= 0) {
+            fireCd = 11;
+            bullets.push({ x: sx - 5, y: sy - 8, c: '#4be3ff' });
+            bullets.push({ x: sx + 5, y: sy - 8, c: '#4be3ff' });
+            if ((Math.floor(t * 3) % 3) === 0) {
+              bullets.push({ x: sx, y: sy - 11, c: '#ff6bd6', wave: true, baseX: sx, age: 0 });
+            }
+          }
+
+          // Enemy formation drifting & looping
+          for (const e of enemies) {
+            const ex = ((e.x + Math.sin(t * 0.8 + e.phase) * 18) + W) % W;
+            const ey = (e.y + (t * 8) % (H * 0.55));
+            const drawY = ey > H * 0.62 ? ey - H * 0.55 : ey;
+            e._x = ex;
+            e._y = drawY;
+            c.fillStyle = e.kind === 0 ? '#e8524a' : e.kind === 1 ? '#57d478' : '#b8946e';
+            c.fillRect((ex - 5) | 0, (drawY - 4) | 0, 10, 8);
+            c.fillStyle = '#07090f';
+            c.fillRect((ex - 3) | 0, (drawY - 1) | 0, 2, 2);
+            c.fillRect((ex + 1) | 0, (drawY - 1) | 0, 2, 2);
+          }
+
+          // Lasers & hit sparks
+          for (let i = bullets.length - 1; i >= 0; i--) {
+            const b = bullets[i];
+            b.y -= 3.6;
+            if (b.wave) {
+              b.age += 0.35;
+              b.x = b.baseX + Math.sin(b.age) * 10;
+            }
+            c.fillStyle = b.c;
+            c.fillRect((b.x - 1) | 0, b.y | 0, 2, 7);
+
+            let hit = false;
+            for (const e of enemies) {
+              if (Math.abs(b.x - e._x) < 7 && Math.abs(b.y - e._y) < 7) {
+                hit = true;
+                pops.push({ x: e._x, y: e._y, life: 14 });
+                break;
+              }
+            }
+            if (hit || b.y < -8) bullets.splice(i, 1);
+          }
+
+          // Retro pixel explosions
+          for (let i = pops.length - 1; i >= 0; i--) {
+            const p = pops[i];
+            const r = (15 - p.life) * 0.7;
+            c.fillStyle = p.life > 7 ? '#ffe875' : '#ff6b3d';
+            c.fillRect((p.x - r) | 0, (p.y - r) | 0, 2, 2);
+            c.fillRect((p.x + r) | 0, (p.y - r) | 0, 2, 2);
+            c.fillRect((p.x - r) | 0, (p.y + r) | 0, 2, 2);
+            c.fillRect((p.x + r) | 0, (p.y + r) | 0, 2, 2);
+            if (--p.life <= 0) pops.splice(i, 1);
+          }
+
+          // Ship8 pixel silhouette + thruster glow
+          c.fillStyle = '#ff9c38';
+          c.fillRect((sx - 2) | 0, (sy + 7) | 0, 4, (t * 10 | 0) % 2 === 0 ? 5 : 3);
+          c.fillStyle = '#dce8f5';
+          c.fillRect((sx - 2) | 0, (sy - 8) | 0, 4, 14);
+          c.fillStyle = '#4e9af5';
+          c.fillRect((sx - 8) | 0, (sy - 1) | 0, 16, 6);
+          c.fillStyle = '#8ef0ff';
+          c.fillRect((sx - 1) | 0, (sy - 5) | 0, 2, 4);
+        },
+      });
     }
   });
 

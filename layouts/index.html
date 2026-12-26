@@ -10,7 +10,7 @@
 {{- range $tools }}{{ $allProjects = merge $allProjects (dict .id (merge . (dict "isTool" true))) }}{{ end -}}
 {{- range $myGames }}{{ $allProjects = merge $allProjects (dict .id (merge . (dict "isTool" false))) }}{{ end -}}
 {{- $heroIds := slice "conway-on-mars" "generative-sketchbook" -}}
-{{- $compactIds := slice "belonging" "nishika" "who-ate-my-cookies" "smw96" -}}
+{{- $compactIds := slice "belonging" "wet-dry-land" "ship8" "nishika" "who-ate-my-cookies" "smw96" -}}
 {{- $moreIds := slice "silly-hungry-owl" "surveillance" "bighead" -}}
 
 {{- /* Sort completed games newest-first */ -}}

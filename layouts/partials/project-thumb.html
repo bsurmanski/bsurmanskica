@@ -28,6 +28,12 @@
   {{- else if eq $id "bighead" -}}
     <canvas data-preview="bighead" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
     <span class="thumb-badge">PNG LEVELS</span>
+  {{- else if eq $id "wet-dry-land" -}}
+    <canvas data-preview="ld30" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">INVERTED GRAVITY · LD30</span>
+  {{- else if eq $id "ship8" -}}
+    <canvas data-preview="ship8" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">2009 · 8-BIT SHOOTER</span>
   {{- else if eq $id "nishika" -}}
     <div style="width:100%;height:100%;background:#121415;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px;align-items:stretch;">
       <div style="border-radius:3px;background:linear-gradient(160deg,#2c444d 0%,#162426 65%,#5e3b2e 100%);border:1px solid #2b3236;opacity:0.78;"></div>

@@ -502,7 +502,7 @@ button.pill.active {
   font-size: 0.78rem;
 }
 
-/* Exhibition Cards (Hero 2-Up + Compact 4-Up + Directory 2-Up) */
+/* Exhibition Cards (Hero 2-Up + Compact 3-Up × 2 + Directory 2-Up) */
 .exhibit-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -521,8 +521,8 @@ button.pill.active {
 @media (min-width: 560px) {
   .exhibit-compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 960px) {
-  .exhibit-compact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 860px) {
+  .exhibit-compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .dir-grid {

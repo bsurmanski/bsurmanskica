@@ -28,6 +28,15 @@
     "tags": ["3D Retro", "WebGL", "Web Audio", "GGJ15"]
   },
   {
+    "id": "wet-dry-land",
+    "name": "Wet-Dry Land",
+    "category": "LD 30 · 2014",
+    "description": "Ludum Dare 30 ('Connected Worlds') endless runner ported from Java + LibGDX to HTML5 Canvas. Outrun an advancing wall of spikes across PNG-decoded rock chunks — dive below the waterline and gravity flips upside-down.",
+    "url": "/my-games/wet-dry-land/",
+    "repo": "https://github.com/bsurmanski/ld30",
+    "tags": ["Endless Runner", "Inverted Gravity", "HTML5 Canvas", "LD30"]
+  },
+  {
     "id": "silly-hungry-owl",
     "name": "Fly, You Silly Hungry Owl",
     "category": "GGJ 2014",
@@ -53,5 +62,14 @@
     "url": "/my-games/bighead/",
     "repo": "https://github.com/bsurmanski/bigheadAdventure",
     "tags": ["Platformer", "HTML5 Canvas", "Classic & Xmas"]
+  },
+  {
+    "id": "ship8",
+    "name": "Ship8",
+    "category": "2009 Shooter",
+    "description": "Retro vertical space shooter originally written in Java Swing in 2009 and faithfully ported to HTML5 Canvas + Web Audio. Collect 6 weapon upgrades, deploy screen-clearing bombs, and unlock all 11 original cheat passcodes.",
+    "url": "/my-games/ship8/",
+    "repo": "https://github.com/bsurmanski/ship8",
+    "tags": ["Space Shooter", "Pixel Art", "HTML5 Canvas", "Web Audio"]
   }
 ]
