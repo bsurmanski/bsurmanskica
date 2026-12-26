@@ -29,10 +29,25 @@
     if (kind === 'tree') {
       let tracers = [];
       let pause = 0;
+      function hash1(x, seed) {
+        x = (x + seed) | 0;
+        x = ((x << 13) ^ x) | 0;
+        const x2 = Math.imul(x, x);
+        const n = (Math.imul(x, (Math.imul(x2, 15731) + 789221) | 0) + 1376312589) & 0x7fffffff;
+        return 1.0 - n / 1073741824.0;
+      }
+      function perlin1(x, seed) {
+        const fx = Math.floor(x);
+        const frac = x - fx;
+        const s = frac * frac * frac * (10 + frac * (-15 + 6 * frac));
+        const u = frac * hash1(fx, seed);
+        const v = (frac - 1) * hash1(fx + 1, seed);
+        return u + s * (v - u);
+      }
       function reset() {
         c.fillStyle = '#090b0f';
         c.fillRect(0, 0, W, H);
-        tracers = [{ x: W / 2, y: H - 10, a: 0, life: H * 0.74 }];
+        tracers = [{ x: W / 2, y: H - 10, a: 0, life: H * 0.74, seed: (Math.random() * 1e7) | 0 }];
       }
       reset();
       runners.push({
@@ -46,12 +61,18 @@
             for (let i = tracers.length - 1; i >= 0; i--) {
               const t = tracers[i];
               t.y -= Math.cos(t.a);
-              t.x += Math.sin(t.a) + Math.sin(t.y * 0.12) * 0.35;
+              t.x += Math.sin(t.a) + perlin1(t.y / 8, t.seed);
               t.life--;
               c.fillStyle = t.life < 12 ? '#d89a3e' : '#e6ece8';
               c.fillRect(t.x | 0, t.y | 0, 1, 1);
               if (tracers.length < 180 && Math.random() < 0.13 && t.y < H * 0.68) {
-                tracers.push({ x: t.x, y: t.y, a: t.a + (Math.random() - 0.5) * 1.4, life: t.life * Math.random() });
+                tracers.push({
+                  x: t.x,
+                  y: t.y,
+                  a: t.a + (Math.random() - 0.5) * 1.4,
+                  life: t.life * Math.random(),
+                  seed: (Math.random() * 1e7) | 0,
+                });
               }
               if (t.life <= 0) tracers.splice(i, 1);
             }

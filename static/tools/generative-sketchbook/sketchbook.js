@@ -33,20 +33,29 @@
 
   // ---- Shared deterministic noise helpers matching SDLDemos/noise & treeTrace/noise.c ----
   let noiseSeed = 1337;
-  function hash1(x) {
-    x = (x + noiseSeed) | 0;
+  function hash1(x, seedOffset) {
+    x = (x + noiseSeed + (seedOffset || 0)) | 0;
     x = ((x << 13) ^ x) | 0;
     const x2 = Math.imul(x, x);
     const n = (Math.imul(x, (Math.imul(x2, 15731) + 789221) | 0) + 1376312589) & 0x7fffffff;
     return 1.0 - n / 1073741824.0;
   }
   function sCurve(t) { return t * t * t * (10 + t * (-15 + 6 * t)); }
-  function perlin1(x) {
+  function value1(x, seedOffset) {
     const fx = Math.floor(x);
     const t = sCurve(x - fx);
-    const a = hash1(fx);
-    const b = hash1(fx + 1);
+    const a = hash1(fx, seedOffset);
+    const b = hash1(fx + 1, seedOffset);
     return a + t * (b - a);
+  }
+  function perlin1(x, seedOffset) {
+    const fx = Math.floor(x);
+    const dx0 = hash1(fx, seedOffset);
+    const dx1 = hash1(fx + 1, seedOffset);
+    const frac = x - fx;
+    const u = frac * dx0;
+    const v = (frac - 1) * dx1;
+    return u + sCurve(frac) * (v - u);
   }
   function fracPerlin1(x, octaves) {
     let sum = 0;
@@ -54,7 +63,7 @@
     let freq = 1;
     let norm = 0;
     for (let o = 0; o < octaves; o++) {
-      sum += perlin1(x * freq) * amp;
+      sum += value1(x * freq) * amp;
       norm += amp;
       amp *= 0.5;
       freq *= 2;
@@ -132,6 +141,7 @@
         life: Math.round((H * 6) / 8),
         maxLife: Math.round((H * 6) / 8),
         depth: 0,
+        seed: (Math.random() * 1e7) | 0,
       });
     },
     init() {
@@ -152,7 +162,7 @@
       for (let i = this.tracers.length - 1; i >= 0; i--) {
         const t = this.tracers[i];
         t.y -= Math.cos(t.angle);
-        t.x += Math.sin(t.angle) + perlin1(t.y / 10) * wind;
+        t.x += Math.sin(t.angle) + perlin1(t.y / 10, t.seed) * wind;
         t.life--;
 
         if (style === 'classic') {
@@ -176,6 +186,7 @@
             life: Math.floor(t.life * Math.random()),
             maxLife: t.maxLife,
             depth: t.depth + 1,
+            seed: (Math.random() * 1e7) | 0,
           });
         }
 
