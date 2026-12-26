@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap" style="padding-block: 5rem; text-align: center;">
+  <p class="eyebrow">404 · Page Not Found</p>
+  <h1 class="masthead-title" style="margin-bottom: 1rem;">Nothing developed in this frame.</h1>
+  <p class="masthead-lead" style="margin-inline: auto; margin-bottom: 1.75rem;">
+    The page you're looking for moved or never existed. Try heading back home or browsing the arcade.
+  </p>
+  <div class="btn-group" style="justify-content: center;">
+    <a href="{{ "/" | relURL }}" class="btn btn-primary">Back Home</a>
+    <a href="{{ "/my-games/" | relURL }}" class="btn">My Games</a>
+    <a href="{{ "/tools/" | relURL }}" class="btn">Tools</a>
+  </div>
+</div>
+{{ end }}

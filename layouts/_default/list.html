@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="wrap" style="padding-bottom: 3.5rem;">
+  <header class="page-head">
+    <p class="eyebrow">Archive</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <p class="page-sub">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  {{ with .Content }}
+  <div class="prose" style="margin-inline: 0; margin-bottom: 2rem;">
+    {{ . }}
+  </div>
+  {{ end }}
+
+  <ul class="writing-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li class="writing-row">
+      <time class="writing-date">{{ if not .Date.IsZero }}{{ .Date.Format "2006-01" }}{{ else }}—{{ end }}</time>
+      <a class="writing-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="writing-sec">{{ .Section | title }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

@@ -744,7 +744,7 @@
     for (const sk of SKETCHES) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-sm sketch-tab-btn' + (sk.id === activeId ? ' active' : '');
+      btn.className = 'sketch-tab-btn' + (sk.id === activeId ? ' active' : '');
       btn.textContent = sk.label;
       btn.addEventListener('click', () => selectSketch(sk.id));
       tabsEl.appendChild(btn);
@@ -755,7 +755,7 @@
     controlsEl.innerHTML = '';
     for (const c of sk.controls) {
       const wrap = document.createElement('label');
-      wrap.className = 'sketch-control-item d-flex align-items-center gap-2 small';
+      wrap.className = 'sketch-control-item';
 
       const span = document.createElement('span');
       span.className = 'sketch-control-label';
@@ -769,7 +769,7 @@
         inp.max = c.max;
         inp.step = c.step;
         inp.value = sk.params[c.key];
-        inp.className = 'form-range sketch-range';
+        inp.className = 'sketch-range';
 
         const valEl = document.createElement('span');
         valEl.className = 'sketch-control-val';
@@ -785,7 +785,7 @@
         wrap.appendChild(valEl);
       } else if (c.type === 'select') {
         const sel = document.createElement('select');
-        sel.className = 'form-select form-select-sm game-filter-control sketch-select';
+        sel.className = 'sketch-select';
         for (const [val, label] of c.options) {
           const opt = document.createElement('option');
           opt.value = val;

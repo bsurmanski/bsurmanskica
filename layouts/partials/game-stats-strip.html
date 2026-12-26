@@ -1,0 +1,58 @@
+{{- $games := hugo.Data.games -}}
+{{- $sysCounts := dict -}}
+{{- $ratingSum := 0.0 -}}
+{{- $ratedCount := 0 -}}
+{{- range $g := $games -}}
+  {{- $sys := $g.system | default "Other" -}}
+  {{- $cur := index $sysCounts $sys | default 0 -}}
+  {{- $sysCounts = merge $sysCounts (dict $sys (add $cur 1)) -}}
+  {{- $r := float ($g.rating | default 0) -}}
+  {{- if gt $r 0 -}}
+    {{- $ratingSum = add $ratingSum $r -}}
+    {{- $ratedCount = add $ratedCount 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $avg := 0.0 -}}
+{{- if gt $ratedCount 0 -}}
+  {{- $avg = div $ratingSum (float $ratedCount) -}}
+{{- end -}}
+{{- $sysList := slice -}}
+{{- range $k, $v := $sysCounts -}}
+  {{- $sysList = $sysList | append (dict "sys" $k "count" $v) -}}
+{{- end -}}
+{{- $topSys := first 5 (sort $sysList "count" "desc") -}}
+{{- $maxCount := 1 -}}
+{{- with index $topSys 0 -}}
+  {{- $maxCount = .count -}}
+{{- end -}}
+
+<div class="stats-strip" aria-label="Game Log Statistics">
+  <div class="stats-numbers">
+    <div class="stat-num">
+      <strong class="tabular-nums">{{ len $games }}</strong>
+      <span>Games Beaten</span>
+    </div>
+    <div class="stat-num">
+      <strong class="tabular-nums">{{ len $sysCounts }}</strong>
+      <span>Systems</span>
+    </div>
+    <div class="stat-num">
+      <strong class="tabular-nums">{{ printf "%.1f" $avg }}</strong>
+      <span>Avg Rating</span>
+    </div>
+  </div>
+  <div class="stats-bars">
+    {{- range $topSys -}}
+    {{- $pct := math.Round (mul (div (float .count) (float $maxCount)) 100.0) -}}
+    <div>
+      <div class="sys-bar-label">
+        <strong>{{ .sys }}</strong>
+        <span class="tabular-nums">{{ .count }}</span>
+      </div>
+      <div class="sys-bar-track">
+        <div class="sys-bar-fill" style="width: {{ $pct }}%;"></div>
+      </div>
+    </div>
+    {{- end -}}
+  </div>
+</div>

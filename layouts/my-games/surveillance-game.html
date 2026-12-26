@@ -1,64 +1,62 @@
 {{ define "main" }}
-<div class="container" role="main" style="padding-top: 10px;">
-  <div class="row justify-content-center">
-    <div class="col-lg-10">
+<div class="wrap" style="padding-bottom: 3.5rem;">
+  <header class="page-head">
+    <p class="eyebrow">Global Game Jam 2012</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  </header>
 
-      <div class="game-stage-4x3 mx-auto">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-          <a href="/my-games/" class="btn tool-repo-btn">&larr; All My Games</a>
-          <div class="d-flex align-items-center gap-2">
-            {{ with .Params.repoUrl }}
-            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
-            {{ end }}
-          </div>
-        </div>
-
-        <div class="cookies-hud d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-          <div class="cookies-hud-stats d-flex flex-wrap align-items-center gap-2">
-            <span class="badge cookies-stat-badge">Form: <strong id="hud-form">Title</strong></span>
-            <span class="badge cookies-stat-badge">Planet Radius: <strong id="hud-scale">—</strong></span>
-          </div>
-          <div id="hud-hint" class="small cookies-hud-hint">Loading sprites…</div>
-        </div>
-
-        <div class="game-canvas-wrap game-canvas-4x3 position-relative">
-          <canvas id="game-canvas"
-                  width="640"
-                  height="480"
-                  tabindex="0"
-                  data-assets-base="{{ "games/surveillance/" | relURL }}"
-                  aria-label="Surveillance (GGJ 2012) Game Canvas"></canvas>
-          <div id="game-status" class="cookies-loading-overlay">Loading sprites…</div>
-        </div>
-
-        <div class="cookies-toolbar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" id="btn-rebirth" class="btn btn-sm btn-outline-secondary social-btn">🥚 Hatch / Reincarnate</button>
-            <button type="button" id="btn-flicker" class="btn btn-sm btn-outline-secondary social-btn">📺 Scanlines: Off</button>
-          </div>
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" id="btn-restart" class="btn btn-sm btn-outline-secondary social-btn">↻ Restart</button>
-            <button type="button" id="btn-fullscreen" class="btn btn-sm btn-outline-secondary social-btn">⛶ Fullscreen</button>
-          </div>
-        </div>
-
-        <div class="cookies-touch-controls d-md-none mt-3">
-          <div class="d-flex justify-content-between align-items-center gap-2">
-            <div class="d-flex gap-2">
-              <button type="button" id="touch-left" class="btn btn-secondary cookies-touch-btn" aria-label="Walk Left">◀</button>
-              <button type="button" id="touch-right" class="btn btn-secondary cookies-touch-btn" aria-label="Walk Right">▶</button>
-            </div>
-            <button type="button" id="touch-action" class="btn btn-success cookies-touch-btn px-3">HATCH / NEXT</button>
-          </div>
-        </div>
+  <div class="stage-wrap">
+    <div class="stage-top-bar">
+      <a href="/my-games/" class="btn btn-sm">&larr; All My Games</a>
+      <div class="btn-group">
+        {{ with .Params.repoUrl }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+        {{ end }}
       </div>
+    </div>
 
-      <article class="blog-post mt-4">
-        {{ .Content }}
-      </article>
+    <div class="stage-hud">
+      <div class="stage-stats">
+        <span class="stat-badge">Form: <strong id="hud-form">Title</strong></span>
+        <span class="stat-badge">Planet Radius: <strong id="hud-scale">—</strong></span>
+      </div>
+      <div id="hud-hint" class="stage-hint">Loading sprites…</div>
+    </div>
 
+    <div class="canvas-frame">
+      <canvas id="game-canvas"
+              width="640"
+              height="480"
+              tabindex="0"
+              data-assets-base="{{ "games/surveillance/" | relURL }}"
+              aria-label="Surveillance (GGJ 2012) Game Canvas"></canvas>
+      <div id="game-status" class="stage-loading">Loading sprites…</div>
+    </div>
+
+    <div class="stage-toolbar">
+      <div class="btn-group">
+        <button type="button" id="btn-rebirth" class="btn btn-sm">🥚 Hatch / Reincarnate</button>
+        <button type="button" id="btn-flicker" class="btn btn-sm">📺 Scanlines: Off</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="btn-restart" class="btn btn-sm">↻ Restart</button>
+        <button type="button" id="btn-fullscreen" class="btn btn-sm">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="touch-bar">
+      <div class="btn-group">
+        <button type="button" id="touch-left" class="btn touch-btn" aria-label="Walk Left">◀</button>
+        <button type="button" id="touch-right" class="btn touch-btn" aria-label="Walk Right">▶</button>
+      </div>
+      <button type="button" id="touch-action" class="btn btn-primary touch-btn">HATCH / NEXT</button>
     </div>
   </div>
+
+  <article class="prose">
+    {{ .Content }}
+  </article>
 </div>
 
 <script src="{{ "games/surveillance/game.js" | relURL }}" defer></script>

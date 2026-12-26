@@ -8,48 +8,43 @@
 {{- end -}}
 {{- $systems = sort $systems -}}
 
-<div class="container" role="main" style="padding-top: 10px;">
-  <div class="row">
-    <div class="col-lg-12">
-      {{ with .Content }}
-      <div class="mb-3">{{ . }}</div>
-      {{ end }}
+<div class="wrap" style="padding-bottom: 3rem;">
+  <header class="page-head">
+    <p class="eyebrow">Completion Archive &middot; {{ len $games }} Titles</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <p class="page-sub">{{ . }}</p>
+    {{ end }}
+  </header>
 
-      <div class="row g-2 align-items-center mb-4">
-        <div class="col-md-5">
-          <input type="search" id="game-search" class="form-control game-filter-control" placeholder="Search title or notes..." aria-label="Search games">
-        </div>
-        <div class="col-sm-6 col-md-3">
-          <select id="game-system-filter" class="form-select game-filter-control" aria-label="Filter by system">
-            <option value="">All Systems ({{ len $systems }})</option>
-            {{- range $systems }}
-            <option value="{{ . }}">{{ . }}</option>
-            {{- end }}
-          </select>
-        </div>
-        <div class="col-sm-6 col-md-3">
-          <select id="game-sort" class="form-select game-filter-control" aria-label="Sort games">
-            <option value="date-desc">Newest Completed</option>
-            <option value="rating-desc">Highest Rated</option>
-            <option value="title-asc">Title (A–Z)</option>
-            <option value="default">Original Order</option>
-          </select>
-        </div>
-        <div class="col-md-1 text-md-end game-count-label small">
-          <span id="game-count">{{ len $games }}</span>
-        </div>
-      </div>
-      <hr class="mb-4">
+  {{ partial "game-stats-strip.html" . }}
+
+  <div class="filter-bar">
+    <input type="search" id="game-search" class="field" placeholder="Search title, system, or notes…" aria-label="Search games" />
+    <select id="game-system-filter" class="field" aria-label="Filter by system">
+      <option value="">All Systems ({{ len $systems }})</option>
+      {{- range $systems }}
+      <option value="{{ . }}">{{ . }}</option>
+      {{- end }}
+    </select>
+    <select id="game-sort" class="field" aria-label="Sort games">
+      <option value="date-desc">Newest Completed</option>
+      <option value="rating-desc">Highest Rated</option>
+      <option value="title-asc">Title (A–Z)</option>
+      <option value="default">Original Order</option>
+    </select>
+    <div class="font-mono" style="font-size:0.78rem;color:var(--muted);text-align:right;white-space:nowrap;">
+      <span id="game-count">{{ len $games }}</span>
     </div>
   </div>
 
-  <div class="row" id="game-grid">
+  <div class="archive-grid" id="game-grid">
     {{ range $index, $game := $games }}
       {{ partial "game-card.html" (dict "game" $game "index" $index) }}
     {{ end }}
   </div>
 
-  <p id="game-empty-state" class="text-center game-count-label my-5" style="display: none;">
+  <p id="game-empty-state" class="font-mono" style="display: none; text-align: center; color: var(--muted); padding: 3rem 0;">
     No games match the current filter.
   </p>
 </div>

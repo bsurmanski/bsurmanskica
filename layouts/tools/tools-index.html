@@ -1,49 +1,48 @@
 {{ define "main" }}
 {{- $tools := hugo.Data.tools -}}
-<div class="container" role="main" style="padding-top: 10px;">
-  <div class="row">
-    <div class="col-lg-12">
-      {{ with .Content }}
-      <div class="mb-3">{{ . }}</div>
-      {{ end }}
-    </div>
-  </div>
+<div class="wrap" style="padding-bottom: 4rem;">
+  <header class="page-head">
+    <p class="eyebrow">Client-Side Utilities &middot; {{ len $tools }} Tools</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <p class="page-sub">{{ . }}</p>
+    {{ end }}
+  </header>
 
-  <div class="row">
+  <div class="dir-grid">
     {{ range $tool := $tools }}
-    <div class="col-md-6 mb-4">
-      <div class="card tool-card h-100 shadow-sm d-flex flex-column">
-        <div class="card-body d-flex flex-column flex-grow-1 p-4">
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            {{ with $tool.category }}
-            <span class="badge tool-category-badge">{{ . }}</span>
-            {{ end }}
-            <span class="tool-host-label">{{ if hasPrefix $tool.url "/" }}bsurmanski.ca{{ strings.TrimSuffix "/" $tool.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $tool.url }}{{ end }}</span>
-          </div>
+    <article class="card">
+      <a href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="Open {{ $tool.name }}">
+        {{ partial "project-thumb.html" (dict "id" $tool.id) }}
+      </a>
+      <div class="card-body">
+        <div class="card-meta-row">
+          <span class="card-meta-accent">{{ $tool.category | default "Tool" }}</span>
+          <span>{{ if hasPrefix $tool.url "/" }}bsurmanski.ca{{ strings.TrimSuffix "/" $tool.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $tool.url }}{{ end }}</span>
+        </div>
 
-          <h3 class="card-title mt-1 mb-2 fw-bold fs-4">
-            <a class="tool-title-link" href="{{ $tool.url }}">{{ $tool.name }}</a>
-          </h3>
+        <h2 class="card-title">
+          <a href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $tool.name }}</a>
+        </h2>
 
-          <p class="tool-description flex-grow-1">{{ $tool.description }}</p>
+        <p class="card-desc">{{ $tool.description }}</p>
 
-          {{ with $tool.tags }}
-          <div class="d-flex flex-wrap gap-1 mb-3">
-            {{ range . }}
-            <span class="tool-tag">{{ . }}</span>
-            {{ end }}
-          </div>
+        {{ with $tool.tags }}
+        <div class="card-tags">
+          {{ range . }}
+          <span class="pill">{{ . }}</span>
           {{ end }}
+        </div>
+        {{ end }}
 
-          <div class="d-flex align-items-center gap-2 mt-auto pt-2">
-            <a href="{{ $tool.url }}" class="btn tool-launch-btn">Open Tool &rarr;</a>
-            {{ with $tool.repo }}
-            <a href="{{ . }}" target="_blank" rel="noopener" class="btn tool-repo-btn">GitHub</a>
-            {{ end }}
-          </div>
+        <div class="card-actions">
+          <a href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn btn-primary btn-sm">Open Tool &rarr;</a>
+          {{ with $tool.repo }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+          {{ end }}
         </div>
       </div>
-    </div>
+    </article>
     {{ end }}
   </div>
 </div>

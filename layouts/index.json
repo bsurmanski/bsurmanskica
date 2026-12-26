@@ -1,0 +1,22 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "photography" "tech" "my-games" "tools" "page") -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "section" (.Section | humanize)
+    "tags" (.Params.tags | default slice)
+    "summary" ((.Description | default .Params.subtitle | default (.Summary | plainify)) | truncate 180)
+  ) -}}
+{{- end -}}
+{{- range hugo.Data.tools -}}
+  {{- if not (hasPrefix .url "/") -}}
+    {{- $items = $items | append (dict
+      "title" .name
+      "url" .url
+      "section" "Tools"
+      "tags" (.tags | default slice)
+      "summary" .description
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

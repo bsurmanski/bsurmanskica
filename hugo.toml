@@ -1,7 +1,6 @@
 baseURL = 'https://bsurmanski.ca/'
 locale = 'en-us'
 title = 'B Surmanski'
-theme = "beautifulhugo"
 canonifyURLs = false
 enableGitInfo = true
 
@@ -10,17 +9,15 @@ enableGitInfo = true
 
 [params]
     subtitle = "Software Developer · Photographer · Retro Gamer"
+    description = "Personal site of Brandon Surmanski in Montreal — browser-ported Global Game Jam games, analog photography tools, film notes, and a 101-game completion log."
+    location = "Montreal"
     readingTime = true
     showRelatedPosts = true
     rss = true
     logo = "img001.jpg"
     mainSections = ["photography", "tech"]
     favicon = "img021.png"
-    selfHosted = true
     commit = "https://github.com/bsurmanski/bsurmanskica/commit/"
-
-[params.search]
-    provider = "fuse"
 
 [params.author]
     name = "Brandon Surmanski"
@@ -31,44 +28,39 @@ enableGitInfo = true
     itchio = "https://bsurmanski.itch.io"
     instagram = "bsurmanski"
 
-
-[[menu.main]]
-    name = "Photography"
-    url = "/photography/"
-    weight = 10
-
-[[menu.main]]
-    name = "Tech"
-    url = "/tech/"
-    weight = 20
-
-[[menu.main]]
-    name = "Gaming"
-    weight = 30
-    hasChildren = true
-    identifier = "gaming"
-
 [[menu.main]]
     name = "My Games"
     url = "/my-games/"
-    parent = "gaming"
     weight = 10
-
-[[menu.main]]
-    name = "Game Log"
-    url = "/games/"
-    parent = "gaming"
-    weight = 20
 
 [[menu.main]]
     name = "Tools"
     url = "/tools/"
-    weight = 35
+    weight = 20
 
 [[menu.main]]
-    name = "About Me"
-    url = "/page/about/"
+    name = "Photography"
+    url = "/photography/"
+    weight = 30
+
+[[menu.main]]
+    name = "Game Log"
+    url = "/games/"
     weight = 40
+
+[[menu.main]]
+    name = "Tech"
+    url = "/tech/"
+    weight = 50
+
+[[menu.main]]
+    name = "About"
+    url = "/page/about/"
+    weight = 60
 
 [markup.goldmark.parser]
     wrapStandAloneImageWithinParagraph = false
+
+[markup.highlight]
+    style = "monokai"
+    noClasses = false

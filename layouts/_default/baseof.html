@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {{- $pageTitle := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) -}}
+  {{- $desc := .Description | default .Params.subtitle | default site.Params.description -}}
+  <title>{{ $pageTitle }}</title>
+  <meta name="description" content="{{ $desc }}" />
+  <meta name="author" content="{{ site.Params.author.name }}" />
+  <meta name="robots" content="noai, noimageai" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  {{- /* Open Graph & Twitter Card */ -}}
+  <meta property="og:site_name" content="{{ site.Title }}" />
+  <meta property="og:title" content="{{ $pageTitle }}" />
+  <meta property="og:description" content="{{ $desc }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+  {{- $ogImg := "" -}}
+  {{- with .Params.ogImage -}}
+    {{- $ogImg = . | absURL -}}
+  {{- else -}}
+    {{- with resources.Get site.Params.logo -}}
+      {{- $ogImg = (.Fill "600x600 webp q82").Permalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $ogImg }}
+  <meta property="og:image" content="{{ . }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{{ . }}" />
+  {{- end }}
+
+  {{- with site.Params.favicon }}
+  <link rel="icon" href="{{ . | relURL }}" />
+  {{- end }}
+  {{- with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}" />
+  {{- end }}
+
+  {{- /* Prevent theme flash before first paint (defaults to Darkroom dark) */ -}}
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bsurmanski-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ "/" | relURL }}">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>bsurmanski.ca</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          {{- $cur := .RelPermalink -}}
+          {{- range site.Menus.main }}
+          {{- $isActive := or (eq $cur .URL) (and (ne .URL "/") (hasPrefix $cur .URL)) -}}
+          <li><a href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="search-toggle" class="icon-btn" aria-label="Search site" title="Search (/)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg data-icon="moon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <ul>
+        {{- $cur := .RelPermalink -}}
+        {{- range site.Menus.main }}
+        {{- $isActive := or (eq $cur .URL) (and (ne .URL "/") (hasPrefix $cur .URL)) -}}
+        <li><a href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </header>
+
+  <main role="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-copy">
+        <strong>{{ site.Params.author.name }}</strong> &middot; {{ site.Params.location | default "Montreal" }}<br />
+        <span>Writing &amp; photography &copy; {{ now.Year }} Brandon Surmanski — All Rights Reserved.</span>
+        {{- with .GitInfo }}
+        <span class="font-mono"> &middot; <a href="{{ site.Params.commit }}{{ .Hash }}" target="_blank" rel="noopener noreferrer">{{ .AbbreviatedHash }}</a></span>
+        {{- end }}
+      </div>
+      <div class="footer-socials">
+        <a class="social-chip" href="https://github.com/{{ site.Params.author.github }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "github" }}<span>GitHub</span></a>
+        <a class="social-chip" href="{{ site.Params.author.itchio }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "itch-io" }}<span>Itch.io</span></a>
+        <a class="social-chip" href="{{ site.Params.author.linkedin }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "linkedin" }}<span>LinkedIn</span></a>
+        <a class="social-chip" href="https://500px.com/{{ index site.Params.author "500px" }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "500px" }}<span>500px</span></a>
+        <a class="social-chip" href="{{ "/index.xml" | relURL }}">{{ partial "social-icon.html" "rss" }}<span>RSS</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-label="Search site">
+    <div class="search-panel">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search games, tools, and posts…" autocomplete="off" />
+        <button type="button" id="search-close" class="btn btn-sm">Esc</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (Protected Photography + Article Images) -->
+  <div id="lightbox-modal" class="modal-backdrop center" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <span id="lb-title"></span>
+        <button type="button" id="lb-close" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <div class="lightbox-stage" oncontextmenu="return false;">
+        <img id="lb-img" src="" alt="" />
+        <div id="lb-wm" class="lightbox-wm">&copy; B. Surmanski</div>
+      </div>
+      <div id="lb-meta" class="lightbox-meta"></div>
+    </div>
+  </div>
+
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+  <script src="{{ "js/previews.js" | relURL }}" defer></script>
+</body>
+</html>

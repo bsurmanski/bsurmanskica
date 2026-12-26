@@ -1,0 +1,104 @@
+{{ define "main" }}
+{{- $photos := hugo.Data.photos | default slice -}}
+{{- $cats := slice -}}
+{{- range $photos -}}
+  {{- if and .category (not (in $cats .category)) -}}
+    {{- $cats = $cats | append .category -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="wrap" style="padding-bottom: 4rem;">
+  <header class="page-head">
+    <p class="eyebrow">35mm &middot; 6&times;6 Film &middot; Digital</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <p class="page-sub">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  {{ if gt (len $photos) 0 }}
+  <section style="margin-bottom: 3.25rem;" aria-labelledby="gallery-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Curated Showcase</span>
+        <h2 id="gallery-heading" class="sec-title editorial">Selected Frames</h2>
+      </div>
+      {{ if gt (len $cats) 1 }}
+      <div class="photo-filters" role="group" aria-label="Filter photographs by format">
+        <button type="button" class="pill active" data-photo-filter="">All ({{ len $photos }})</button>
+        {{ range $cats }}
+        <button type="button" class="pill" data-photo-filter="{{ . }}">{{ . }}</button>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    <div class="photo-grid" id="photo-showcase-grid">
+      {{ range $photos }}
+      {{- $isWide := or (eq .aspect "3:2") (eq .aspect "16:9") -}}
+      <figure class="photo-item{{ if $isWide }} span-2{{ end }}" data-photo-cat="{{ .category | default "" }}">
+        <div class="photo-shield {{ if $isWide }}photo-ratio-3x2{{ else if eq .aspect "4:3" }}photo-ratio-4x3{{ else }}photo-ratio-1x1{{ end }}"
+             data-lightbox-photo
+             data-src="{{ .image | relURL }}"
+             data-title="{{ .title }}{{ with .year }} ({{ . }}){{ end }}"
+             data-meta="{{ with .camera }}{{ . }} · {{ end }}{{ .format }}{{ with .location }} · {{ . }}{{ end }}">
+          <img src="{{ .image | relURL }}" alt="{{ .title }}" loading="lazy" decoding="async" />
+          <div class="photo-glass" title="Click to inspect frame"></div>
+          <span class="photo-wm-corner" aria-hidden="true">&copy; B. Surmanski</span>
+        </div>
+        <figcaption class="photo-cap">
+          <strong>{{ .title }}</strong>
+          <span>{{ .format }}{{ with .year }} &middot; {{ . }}{{ end }}</span>
+        </figcaption>
+      </figure>
+      {{ end }}
+    </div>
+
+    <div class="photo-license-bar">
+      <span>All photographs &copy; Brandon Surmanski — All Rights Reserved. Web-sized for viewing; please ask before republishing or commercial use.</span>
+      <span class="font-mono">noai &middot; noimageai &middot; IPTC &amp; watermarked</span>
+    </div>
+  </section>
+  {{ end }}
+
+  <section aria-labelledby="photo-notes-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Darkroom &amp; Processing</span>
+        <h2 id="photo-notes-heading" class="sec-title editorial">Technical Notes</h2>
+      </div>
+      <div class="sec-links">
+        <a href="https://nishika.bsurmanski.ca/" target="_blank" rel="noopener noreferrer">Nishika 3D Studio &rarr;</a>
+      </div>
+    </div>
+
+    <ul class="writing-list">
+      {{ range .Pages.ByDate.Reverse }}
+      <li class="writing-row">
+        <time class="writing-date">{{ if not .Date.IsZero }}{{ .Date.Format "2006-01" }}{{ else }}—{{ end }}</time>
+        <a class="writing-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="writing-sec">{{ .ReadingTime }} min</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+</div>
+
+{{ if gt (len $cats) 1 }}
+<script>
+(function () {
+  var btns = document.querySelectorAll('[data-photo-filter]');
+  var items = document.querySelectorAll('#photo-showcase-grid [data-photo-cat]');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.dataset.photoFilter;
+      btns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      items.forEach(function (el) {
+        el.style.display = (!cat || el.dataset.photoCat === cat) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{{ end }}
+{{ end }}

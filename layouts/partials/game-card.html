@@ -1,67 +1,46 @@
 {{- $game := .game | default . -}}
 {{- $index := .index | default 0 -}}
-{{- $notes := "" -}}
-{{- if and $game.notes (ne (lower $game.notes) "nan") -}}
-  {{- $notes = $game.notes -}}
-{{- end -}}
-<div class="col-md-4 col-sm-6 mb-4"
-     data-index="{{ $index }}"
-     data-title="{{ $game.title }}"
-     data-system="{{ $game.system }}"
-     data-rating="{{ $game.rating | default 0 }}"
-     data-date="{{ if and $game.date (ne (lower $game.date) "nan") }}{{ $game.date }}{{ end }}"
-     data-notes="{{ $notes }}">
-  <div class="card game-card h-100 shadow-sm d-flex flex-column">
-    <div class="game-boxart">
-      {{ if $game.image }}
-        <img src="{{ $game.image | relURL }}" alt="{{ $game.title }} Box Art" loading="lazy" decoding="async">
-      {{ else }}
-        <div class="game-boxart-missing">[No Box Art Found]</div>
-      {{ end }}
-      {{ with $game.system }}
-      <span class="badge game-system-badge">{{ . }}</span>
-      {{ end }}
-    </div>
-
-    <div class="card-body flex-grow-1">
-      <h4 class="card-title mt-0 fw-bold fs-5">{{ $game.title }}</h4>
-
-      <div class="game-rating">
-        {{ if gt ($game.rating | default 0) 0 }}
-          {{- $r := float $game.rating -}}
-          ★ {{ if eq $r (math.Floor $r) }}{{ int $r }}{{ else }}{{ $r }}{{ end }}/10
-        {{ else }}
-          <span class="game-unrated">Unrated</span>
-        {{ end }}
-      </div>
-
-      {{ if and $game.date (ne (lower $game.date) "nan") }}
-      <p class="game-meta">
-        <strong>Completed:</strong> {{ $game.date }}
-      </p>
-      {{ end }}
-
-      {{ if and $game.completionType (ne (lower $game.completionType) "nan") }}
-      <p class="game-meta">
-        <strong>Status:</strong> {{ $game.completionType }}
-      </p>
-      {{ end }}
-
-      {{ if and $game.timeToBeat (ne (lower $game.timeToBeat) "nan") }}
-      <p class="game-meta">
-        <strong>Time:</strong> {{ $game.timeToBeat }}
-      </p>
-      {{ end }}
-
-      {{ with $notes }}
-      <p class="game-notes">{{ . }}</p>
-      {{ end }}
-    </div>
-
-    {{ if $game.cheats }}
-    <div class="card-footer game-cheats">
-      ⚠️ Completed with modifications/cheats
-    </div>
+{{- $rating := $game.rating | default 0 -}}
+<article class="card"
+         data-title="{{ $game.title }}"
+         data-system="{{ $game.system }}"
+         data-rating="{{ $rating }}"
+         data-date="{{ $game.date }}"
+         data-notes="{{ $game.notes }}"
+         data-index="{{ $index }}">
+  <div class="game-boxart">
+    {{ if $game.image }}
+      <img src="{{ $game.image | relURL }}" alt="{{ $game.title }} Box Art" loading="lazy" decoding="async" />
+    {{ else }}
+      <span class="font-mono" style="font-size:0.78rem;color:var(--muted);">[No Box Art]</span>
+    {{ end }}
+    {{ with $game.system }}
+      <span class="game-system-badge">{{ . }}</span>
     {{ end }}
   </div>
-</div>
+
+  <div class="card-body">
+    <h2 class="card-title">{{ $game.title }}</h2>
+    <div class="game-rating">
+      {{ if gt $rating 0 }}
+        {{- $r := float $rating -}}
+        &#9733; {{ if eq $r (math.Floor $r) }}{{ int $r }}{{ else }}{{ $r }}{{ end }}/10
+      {{ else }}
+        <span class="game-unrated">Unrated</span>
+      {{ end }}
+    </div>
+    {{ with $game.date }}
+      <div class="game-meta">Completed: {{ . }}</div>
+    {{ end }}
+    {{ with $game.status }}
+      <div class="game-meta">Status: {{ . }}</div>
+    {{ end }}
+    {{ with $game.notes }}
+      <p class="game-notes">{{ . }}</p>
+    {{ end }}
+  </div>
+
+  {{ with $game.cheats }}
+  <div class="game-cheats">&#9888;&#65039; Cheats: {{ . }}</div>
+  {{ end }}
+</article>

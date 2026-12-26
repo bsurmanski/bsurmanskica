@@ -23,8 +23,8 @@
 {{- end -}}
 
 {{- with $url -}}
-<a href="{{ . | safeURL }}" class="btn btn-outline-secondary social-btn me-2 mb-2" target="_blank" rel="noopener noreferrer">
-  {{- with $icon }}<i class="fab fa-{{ . }} me-1" aria-hidden="true"></i>{{ end -}}
-  {{ $text }}
+<a href="{{ . | safeURL }}" class="btn btn-sm" style="margin: 0 0.45rem 0.5rem 0;" target="_blank" rel="noopener noreferrer">
+  {{- with $icon }}{{ partial "social-icon.html" . }}{{ end -}}
+  <span>{{ $text }}</span>
 </a>
 {{- end -}}

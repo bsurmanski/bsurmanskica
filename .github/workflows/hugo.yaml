@@ -30,7 +30,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive # Crucial for pulling in your Beautiful Hugo theme submodule
           fetch-depth: 0
 
       - name: Setup Pages

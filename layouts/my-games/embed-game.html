@@ -1,37 +1,39 @@
 {{ define "main" }}
-<div class="container" role="main" style="padding-top: 10px;">
-  <div class="row justify-content-center">
-    <div class="col-lg-10">
-      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-        <a href="/my-games/" class="btn tool-repo-btn">&larr; All My Games</a>
-        <div class="d-flex align-items-center gap-2">
-          {{ with .Params.standaloneUrl }}
-          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-launch-btn">Open Full Page &#8599;</a>
-          {{ end }}
-          {{ with .Params.repoUrl }}
-          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">GitHub</a>
-          {{ end }}
-        </div>
-      </div>
+<div class="wrap" style="padding-bottom: 3.5rem;">
+  <header class="page-head">
+    <p class="eyebrow">2011 Platformer</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  </header>
 
-      <div class="tool-embed-shell mb-4">
-        <iframe
-          id="tool-embed-frame"
-          class="tool-embed-frame"
-          src="{{ .Params.embedUrl }}"
-          title="{{ .Title }}"
-          allow="fullscreen; autoplay"
-          loading="eager"
-        ></iframe>
+  <div class="embed-shell">
+    <div class="stage-top-bar">
+      <a href="/my-games/" class="btn btn-sm">&larr; All My Games</a>
+      <div class="btn-group">
+        {{ with .Params.standaloneUrl }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Full Page &#8599;</a>
+        {{ end }}
+        {{ with .Params.repoUrl }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+        {{ end }}
       </div>
-
-      {{ with .Content }}
-      <div class="blog-post" style="max-width: 820px;">
-        {{ . }}
-      </div>
-      {{ end }}
     </div>
+
+    <iframe
+      id="tool-embed-frame"
+      class="embed-frame"
+      src="{{ .Params.embedUrl }}"
+      title="{{ .Title }}"
+      allow="fullscreen; autoplay"
+      loading="eager"
+    ></iframe>
   </div>
+
+  {{ with .Content }}
+  <article class="prose">
+    {{ . }}
+  </article>
+  {{ end }}
 </div>
 
 <script>
@@ -40,7 +42,7 @@
   if (!frame) return;
 
   function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
   function syncTheme() {
@@ -49,7 +51,6 @@
     } catch (_) {}
   }
 
-  // Pass initial theme in src query string before first paint
   try {
     var u = new URL(frame.src, window.location.href);
     u.searchParams.set('theme', currentTheme());

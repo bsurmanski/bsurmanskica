@@ -1,51 +1,49 @@
 {{ define "main" }}
-<div class="container" role="main" style="padding-top: 10px;">
-  <div class="row justify-content-center">
-    <div class="col-lg-10">
+<div class="wrap" style="padding-bottom: 3.5rem;">
+  <header class="page-head">
+    <p class="eyebrow">Procedural Graphics &middot; 2011 C &amp; SDL Ports</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  </header>
 
-      <div class="game-stage-4x3 mx-auto">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-          <a href="/tools/" class="btn tool-repo-btn">&larr; All Tools</a>
-          <div class="d-flex align-items-center gap-2">
-            <a id="sketch-repo" href="https://github.com/bsurmanski/SDLDemos" target="_blank" rel="noopener noreferrer" class="btn tool-repo-btn">Source on GitHub</a>
-          </div>
-        </div>
-
-        <div id="sketch-tabs" class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="Generative sketches"></div>
-
-        <div class="sketch-meta-bar mb-2">
-          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-            <strong id="sketch-title">Tree Tracer (Dec 2011)</strong>
-            <span id="sketch-hint" class="small cookies-hud-hint"></span>
-          </div>
-          <p id="sketch-desc" class="small cookies-hud-hint mb-0 mt-1"></p>
-        </div>
-
-        <div class="game-canvas-wrap game-canvas-4x3 position-relative">
-          <canvas id="sketch-canvas"
-                  width="640"
-                  height="480"
-                  aria-label="Generative Sketchbook Canvas"></canvas>
-        </div>
-
-        <div class="sketch-panel mt-2 p-3">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div id="sketch-controls" class="d-flex flex-wrap align-items-center gap-3"></div>
-            <div class="d-flex flex-wrap gap-2 ms-auto">
-              <button type="button" id="btn-sketch-pause" class="btn btn-sm btn-outline-secondary social-btn">⏸ Pause</button>
-              <button type="button" id="btn-sketch-reset" class="btn btn-sm btn-outline-secondary social-btn">↻ Regenerate</button>
-              <button type="button" id="btn-sketch-save" class="btn btn-sm btn-outline-secondary social-btn">💾 Save PNG</button>
-            </div>
-          </div>
-        </div>
+  <div class="stage-wrap">
+    <div class="stage-top-bar">
+      <a href="/tools/" class="btn btn-sm">&larr; All Tools</a>
+      <div class="btn-group">
+        <a id="sketch-repo" href="https://github.com/bsurmanski/SDLDemos" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Source on GitHub</a>
       </div>
+    </div>
 
-      <article class="blog-post mt-4">
-        {{ .Content }}
-      </article>
+    <div id="sketch-tabs" class="sketch-tabs" role="tablist" aria-label="Generative sketches"></div>
 
+    <div class="sketch-meta">
+      <div class="sketch-meta-top">
+        <strong id="sketch-title">Tree Tracer (Dec 2011)</strong>
+        <span id="sketch-hint" class="stage-hint"></span>
+      </div>
+      <p id="sketch-desc" class="stage-hint" style="margin: 0.25rem 0 0;"></p>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="sketch-canvas"
+              width="640"
+              height="480"
+              aria-label="Generative Sketchbook Canvas"></canvas>
+    </div>
+
+    <div class="sketch-panel">
+      <div id="sketch-controls" class="sketch-controls"></div>
+      <div class="btn-group">
+        <button type="button" id="btn-sketch-pause" class="btn btn-sm">⏸ Pause</button>
+        <button type="button" id="btn-sketch-reset" class="btn btn-sm">↻ Regenerate</button>
+        <button type="button" id="btn-sketch-save" class="btn btn-sm">💾 Save PNG</button>
+      </div>
     </div>
   </div>
+
+  <article class="prose">
+    {{ .Content }}
+  </article>
 </div>
 
 <script src="{{ "tools/generative-sketchbook/sketchbook.js" | relURL }}" defer></script>

@@ -1,0 +1,69 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    {{ with .Section }}
+      {{ if and (ne . "page") (ne . "") }}
+      <p class="eyebrow"><a href="/{{ . }}/" style="color:inherit;text-decoration:none;">{{ . | humanize }}</a></p>
+      {{ end }}
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}
+    <p class="page-sub">{{ . }}</p>
+    {{ end }}
+    {{ if not .Date.IsZero }}
+    <div class="page-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ if site.Params.readingTime }}
+      <span>&middot; {{ .ReadingTime }} min read</span>
+      {{ end }}
+      {{ with .Params.tags }}
+      <span>&middot; {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $t | urlize }}/">#{{ $t }}</a>{{ end }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <article class="prose">
+    {{ .Content }}
+  </article>
+
+  {{- $related := site.RegularPages.Related . | first 3 -}}
+  {{- if or .PrevInSection .NextInSection (and site.Params.showRelatedPosts $related) -}}
+  <div class="post-footer">
+    {{ if and site.Params.showRelatedPosts $related (ne .Section "page") }}
+    <div>
+      <span class="sec-eyebrow">Related Reading</span>
+      <ul class="writing-list">
+        {{ range $related }}
+        <li class="writing-row">
+          <time class="writing-date">{{ if not .Date.IsZero }}{{ .Date.Format "2006-01" }}{{ else }}—{{ end }}</time>
+          <a class="writing-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="writing-sec">{{ .Section | title }}</span>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+
+    {{ if and (ne .Section "page") (or .PrevInSection .NextInSection) }}
+    <nav class="post-pager" aria-label="Adjacent posts">
+      {{ with .PrevInSection }}
+      <a class="pager-card" href="{{ .RelPermalink }}">
+        <span>&larr; Older</span>
+        <strong>{{ .Title }}</strong>
+      </a>
+      {{ else }}<div></div>{{ end }}
+      {{ with .NextInSection }}
+      <a class="pager-card" href="{{ .RelPermalink }}" style="text-align:right;">
+        <span>Newer &rarr;</span>
+        <strong>{{ .Title }}</strong>
+      </a>
+      {{ end }}
+    </nav>
+    {{ end }}
+  </div>
+  {{ else }}
+  <div style="height: 3rem;"></div>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,53 @@
+{{- $id := .id -}}
+{{- $ratio := .ratio | default "" -}}
+<div class="card-thumb{{ with $ratio }} {{ . }}{{ end }}">
+  {{- if eq $id "conway-on-mars" -}}
+    <canvas data-preview="mars" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">90°N · 80×80 LIFE</span>
+  {{- else if eq $id "generative-sketchbook" -}}
+    <canvas data-preview="tree" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">LIVE · treeTrace</span>
+  {{- else if eq $id "belonging" -}}
+    <div style="width:100%;height:100%;background:#7db6cf;display:flex;align-items:center;justify-content:center;">
+      <img src="{{ "games/belonging/assets/map.png" | relURL }}" alt="Belonging North America map" class="pixelated" loading="lazy" />
+    </div>
+    <span class="thumb-badge">AGE 0–75 · NORTH AMERICA</span>
+  {{- else if eq $id "who-ate-my-cookies" -}}
+    <div style="width:100%;height:100%;background:#0c0e0f;padding:6px;display:flex;align-items:center;justify-content:center;">
+      <img src="{{ "games/who-ate-my-cookies/textures/title.png" | relURL }}" alt="Who Ate My Cookies? title art" class="pixelated" style="object-fit:contain;" loading="lazy" />
+    </div>
+    <span class="thumb-badge">3D RETRO · WEBGL</span>
+  {{- else if eq $id "silly-hungry-owl" -}}
+    <div style="width:100%;height:100%;background:#171c15;padding:4px;display:flex;align-items:center;justify-content:center;">
+      <img src="{{ "games/silly-hungry-owl/res/title.png" | relURL }}" alt="Fly, You Silly Hungry Owl title" class="pixelated" style="object-fit:contain;" loading="lazy" />
+    </div>
+    <span class="thumb-badge">LIGHTMAP · OWL</span>
+  {{- else if eq $id "surveillance" -}}
+    <canvas data-preview="surveillance" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">FRACTAL PLANET</span>
+  {{- else if eq $id "bighead" -}}
+    <canvas data-preview="bighead" width="240" height="150" class="pixelated" aria-hidden="true"></canvas>
+    <span class="thumb-badge">PNG LEVELS</span>
+  {{- else if eq $id "nishika" -}}
+    <div style="width:100%;height:100%;background:#121415;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px;align-items:stretch;">
+      <div style="border-radius:3px;background:linear-gradient(160deg,#2c444d 0%,#162426 65%,#5e3b2e 100%);border:1px solid #2b3236;opacity:0.78;"></div>
+      <div style="border-radius:3px;background:linear-gradient(155deg,#314b55 0%,#18282b 65%,#6d4233 100%);border:1px solid #353e42;opacity:0.95;"></div>
+      <div style="border-radius:3px;background:linear-gradient(150deg,#34505b 0%,#1a2c2f 65%,#7a4938 100%);border:1px solid #3c464b;"></div>
+      <div style="border-radius:3px;background:linear-gradient(145deg,#2b414a 0%,#162426 65%,#623c2f 100%);border:1px solid #2b3236;opacity:0.82;"></div>
+    </div>
+    <span class="thumb-badge">4-LENS 3D WIGGLEGRAM</span>
+  {{- else if eq $id "smw96" -}}
+    <div style="width:100%;height:100%;background:#15211b;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#e6efe9;font-family:var(--font-mono);">
+      <div style="display:flex;justify-content:space-between;font-size:10px;opacity:0.85;">
+        <span>MARIO A · SRAM</span>
+        <span style="color:#f4c553;">★ 95 / 96</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;">
+        {{- range seq 24 -}}
+        <span style="height:10px;border-radius:2px;background:{{ if eq . 20 }}#d96b43{{ else if eq (mod . 5) 0 }}#f4c553{{ else }}#3a7d5c{{ end }};"></span>
+        {{- end -}}
+      </div>
+      <div style="font-size:10px;opacity:0.75;">Forest Ghost House · Secret Exit</div>
+    </div>
+  {{- end -}}
+</div>

@@ -1,10 +1,19 @@
 {{ define "main" }}
-{{- $pag := .Paginate (partial "func/list-pages.html" .) -}}
 {{- $games := hugo.Data.games -}}
 {{- $tools := hugo.Data.tools -}}
 {{- $myGames := hugo.Data.my_games -}}
+{{- $photos := hugo.Data.photos | default slice -}}
+{{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
 
-{{- /* Sort completed games newest-first (supports both M/D/YY and M/D/YYYY) */ -}}
+{{- /* Map projects by id for curated Darkroom Exhibition hero + compact grid */ -}}
+{{- $allProjects := dict -}}
+{{- range $tools }}{{ $allProjects = merge $allProjects (dict .id (merge . (dict "isTool" true))) }}{{ end -}}
+{{- range $myGames }}{{ $allProjects = merge $allProjects (dict .id (merge . (dict "isTool" false))) }}{{ end -}}
+{{- $heroIds := slice "conway-on-mars" "generative-sketchbook" -}}
+{{- $compactIds := slice "belonging" "nishika" "who-ate-my-cookies" "smw96" -}}
+{{- $moreIds := slice "silly-hungry-owl" "surveillance" "bighead" -}}
+
+{{- /* Sort completed games newest-first */ -}}
 {{- $datedGames := slice -}}
 {{- range $idx, $g := $games -}}
   {{- $sortKey := 0 -}}
@@ -22,193 +31,225 @@
 {{- end -}}
 {{- $recentGames := first 4 (sort (sort $datedGames "idx" "desc") "sortKey" "desc") -}}
 
-<div role="main" class="container">
-  <div class="row">
-    <div class="col-md-10 offset-md-1">
+<div class="wrap home-main">
 
-      {{ if eq $pag.PageNumber 1 }}
-        {{/* 1. Compact "Now" Strip */}}
-        {{ with .Params.now }}
-        <section class="home-now-strip mb-5" aria-label="Currently">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <span class="home-now-eyebrow">Currently{{ with .updated }} &middot; {{ . }}{{ end }}</span>
-            {{ with .location }}
-            <span class="home-now-location">{{ . }}</span>
-            {{ end }}
-          </div>
-          <div class="row g-3">
-            {{ range .items }}
-            <div class="col-md-4 home-now-item">
-              <strong>{{ .label }}:</strong> {{ .text }}
-            </div>
-            {{ end }}
-          </div>
-        </section>
-        {{ end }}
-
-        {{/* 2. Interactive Projects & Playable Games */}}
-        {{ if or $tools $myGames }}
-        <section class="home-hub-section mb-5" aria-labelledby="home-projects-heading">
-          <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
-            <div>
-              <h2 id="home-projects-heading" class="home-section-title">Interactive Projects &amp; Games</h2>
-              <p class="home-section-sub mb-0">Client-side web utilities and playable retro ports &mdash; runs 100% in your browser.</p>
-            </div>
-            <div class="home-section-links d-flex align-items-center gap-3">
-              <a href="/tools/">All Tools ({{ len $tools }}) &rarr;</a>
-              <a href="/my-games/">All My Games ({{ len $myGames }}) &rarr;</a>
-            </div>
-          </div>
-
-          <div class="row g-3">
-            {{ range $tool := $tools }}
-            <div class="col-md-6">
-              <div class="card tool-card h-100 shadow-sm d-flex flex-column">
-                <div class="card-body d-flex flex-column flex-grow-1 p-3 p-sm-4">
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-2">
-                    <span class="badge tool-category-badge">Tool{{ with $tool.category }} &middot; {{ . }}{{ end }}</span>
-                    <span class="tool-host-label text-truncate" style="max-width: 100%;">{{ if hasPrefix $tool.url "/" }}{{ strings.TrimSuffix "/" $tool.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $tool.url }}{{ end }}</span>
-                  </div>
-                  <h3 class="card-title mt-1 mb-2 fw-bold fs-5">
-                    <a class="tool-title-link" href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $tool.name }}</a>
-                  </h3>
-                  <p class="tool-description flex-grow-1 mb-3">{{ $tool.description }}</p>
-                  {{ with $tool.tags }}
-                  <div class="d-flex flex-wrap gap-1 mb-3">
-                    {{ range first 3 . }}
-                    <span class="tool-tag">{{ . }}</span>
-                    {{ end }}
-                  </div>
-                  {{ end }}
-                  <div class="d-flex align-items-center gap-2 mt-auto">
-                    <a href="{{ $tool.url }}"{{ if not (hasPrefix $tool.url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn tool-launch-btn btn-sm">Open Tool &rarr;</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {{ end }}
-
-            {{ range $game := first 3 $myGames }}
-            <div class="col-md-6">
-              <div class="card tool-card h-100 shadow-sm d-flex flex-column">
-                <div class="card-body d-flex flex-column flex-grow-1 p-3 p-sm-4">
-                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-2">
-                    <span class="badge tool-category-badge">Playable{{ with $game.category }} &middot; {{ . }}{{ end }}</span>
-                    <span class="tool-host-label text-truncate" style="max-width: 100%;">{{ if hasPrefix $game.url "/" }}{{ strings.TrimSuffix "/" $game.url }}{{ else }}{{ replaceRE "^https?://|/$" "" $game.url }}{{ end }}</span>
-                  </div>
-                  <h3 class="card-title mt-1 mb-2 fw-bold fs-5">
-                    <a class="tool-title-link" href="{{ $game.url }}">{{ $game.name }}</a>
-                  </h3>
-                  <p class="tool-description flex-grow-1 mb-3">{{ $game.description }}</p>
-                  {{ with $game.tags }}
-                  <div class="d-flex flex-wrap gap-1 mb-3">
-                    {{ range first 3 . }}
-                    <span class="tool-tag">{{ . }}</span>
-                    {{ end }}
-                  </div>
-                  {{ end }}
-                  <div class="d-flex align-items-center gap-2 mt-auto">
-                    <a href="{{ $game.url }}" class="btn tool-launch-btn btn-sm">Play Game &rarr;</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {{ end }}
-          </div>
-
-          {{- $moreGames := after 3 $myGames -}}
-          {{ if $moreGames }}
-          <div class="home-more-games d-flex flex-wrap align-items-center gap-2 mt-3">
-            <span class="small home-more-games-label">More playable games:</span>
-            {{ range $g := $moreGames }}
-            <a href="{{ $g.url }}" class="home-more-game-pill">{{ $g.name }}{{ with $g.category }} <span class="opacity-75">({{ . }})</span>{{ end }}</a>
-            {{ end }}
-          </div>
-          {{ end }}
-        </section>
-        {{ end }}
-
-        {{/* 3. Recently Beaten Shelf */}}
-        {{ if $recentGames }}
-        <section class="home-hub-section mb-5" aria-labelledby="home-beaten-heading">
-          <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
-            <div>
-              <h2 id="home-beaten-heading" class="home-section-title">Recently Beaten</h2>
-              <p class="home-section-sub mb-0">Latest completions from my {{ len $games }}-game log.</p>
-            </div>
-            <div class="home-section-links">
-              <a href="/games/">Full Game Log ({{ len $games }}) &rarr;</a>
-            </div>
-          </div>
-
-          <div class="row g-3">
-            {{ range $item := $recentGames }}
-              {{- $g := $item.game -}}
-              <div class="col-6 col-md-3">
-                <a href="/games/" class="home-mini-game-link text-decoration-none d-block h-100">
-                  <div class="card game-card home-mini-game-card h-100 shadow-sm d-flex flex-column">
-                    <div class="game-boxart home-mini-boxart">
-                      {{ if $g.image }}
-                        <img src="{{ $g.image | relURL }}" alt="{{ $g.title }} Box Art" loading="lazy" decoding="async">
-                      {{ else }}
-                        <div class="game-boxart-missing">[No Box Art]</div>
-                      {{ end }}
-                      {{ with $g.system }}
-                      <span class="badge game-system-badge">{{ . }}</span>
-                      {{ end }}
-                    </div>
-                    <div class="card-body p-2 p-sm-3 d-flex flex-column justify-content-between flex-grow-1">
-                      <div>
-                        <h3 class="home-mini-game-title mb-1">{{ $g.title }}</h3>
-                        <div class="game-rating home-mini-rating mb-1">
-                          {{ if gt ($g.rating | default 0) 0 }}
-                            {{- $r := float $g.rating -}}
-                            &#9733; {{ if eq $r (math.Floor $r) }}{{ int $r }}{{ else }}{{ $r }}{{ end }}/10
-                          {{ else }}
-                            <span class="game-unrated">Unrated</span>
-                          {{ end }}
-                        </div>
-                      </div>
-                      {{ with $g.date }}
-                      <div class="home-mini-date">{{ . }}</div>
-                      {{ end }}
-                    </div>
-                  </div>
-                </a>
-              </div>
-            {{ end }}
-          </div>
-        </section>
-        {{ end }}
-      {{ end }}
-
-      {{ with .Content }}
-        <div class="content-section mb-4">
-          {{ . }}
+  {{/* 1. Darkroom Minimal Masthead + Compact Currently Strip */}}
+  <section class="masthead" aria-label="Introduction">
+    <div class="masthead-top">
+      <div class="masthead-copy">
+        <p class="eyebrow">{{ site.Params.author.name }} &middot; {{ with .Params.now.location }}{{ . }}{{ else }}{{ site.Params.location | default "Montreal" }}{{ end }}</p>
+        <h1 class="masthead-title">Code, analog photography, and playable retro artifacts.</h1>
+        <p class="masthead-lead">Software developer by trade. Shooting 6&times;6 &amp; 35mm film, building client-side tools, and reviving old Global Game Jam experiments in WebGL.</p>
+      </div>
+      <div class="masthead-id">
+        {{- with resources.Get site.Params.logo -}}
+          {{- $av := .Fill "160x160 webp q85" -}}
+          <img class="masthead-avatar" src="{{ $av.RelPermalink }}" alt="{{ site.Params.author.name }}" width="56" height="56" />
+        {{- end -}}
+        <div class="masthead-counts">
+          <strong>{{ len $myGames }} Playable Games</strong>
+          <span>{{ len $tools }} Tools &middot; {{ len $games }} Logged</span>
         </div>
-      {{ end }}
-
-      {{/* 4. Writing Archive */}}
-      <section aria-labelledby="home-writing-heading">
-        <div class="home-section-header d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
-          <h2 id="home-writing-heading" class="home-section-title">Writing</h2>
-          <div class="home-section-links d-flex align-items-center gap-3">
-            <a href="/photography/">Photography</a>
-            <a href="/tech/">Tech</a>
-          </div>
-        </div>
-
-        <div class="posts-list">
-          {{ range $pag.Pages }}
-            {{ partial "post_preview" . }}
-          {{ end }}
-        </div>
-
-        {{ partial "paginator.html" . }}
-      </section>
-
+      </div>
     </div>
-  </div>
-  {{ partial "toc.html" . }}
+
+    {{ with .Params.now }}
+    <div class="now-strip" aria-label="Currently">
+      <div class="now-head">
+        <strong>Currently{{ with .updated }} &middot; {{ . }}{{ end }}</strong>
+        {{ with .location }}<span>{{ . }}</span>{{ end }}
+      </div>
+      <div class="now-grid">
+        {{ range .items }}
+        <div class="now-item"><strong>{{ .label }}:</strong> {{ .text }}</div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </section>
+
+  {{/* 2. Darkroom Interactive Exhibition (2 Large Live Hero Plates + 4 Compact Plates) */}}
+  <section aria-labelledby="home-exhibit-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Interactive Exhibition</span>
+        <h2 id="home-exhibit-heading" class="sec-title">Playable Games &amp; Web Tools</h2>
+      </div>
+      <div class="sec-links">
+        <a href="/my-games/">All My Games ({{ len $myGames }}) &rarr;</a>
+        <a href="/tools/">All Tools ({{ len $tools }}) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="exhibit-hero-grid">
+      {{ range $id := $heroIds }}
+        {{- with index $allProjects $id -}}
+        <article class="card">
+          <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="Open {{ .name }}">
+            {{ partial "project-thumb.html" (dict "id" .id) }}
+          </a>
+          <div class="card-body">
+            <div class="card-meta-row">
+              <span class="card-meta-accent">{{ if .isTool }}Tool{{ else }}Playable{{ end }}{{ with .category }} &middot; {{ . }}{{ end }}</span>
+              <span>{{ delimit (first 2 .tags) " · " }}</span>
+            </div>
+            <h3 class="card-title">
+              <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+            </h3>
+            <p class="card-desc">{{ .description }}</p>
+            <div class="card-actions">
+              <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn btn-primary btn-sm">{{ if .isTool }}Open Tool{{ else }}Play in Browser{{ end }} &rarr;</a>
+              {{ with .repo }}
+              <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+              {{ end }}
+            </div>
+          </div>
+        </article>
+        {{- end -}}
+      {{ end }}
+    </div>
+
+    <div class="exhibit-compact-grid">
+      {{ range $id := $compactIds }}
+        {{- with index $allProjects $id -}}
+        <article class="card">
+          <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} aria-label="Open {{ .name }}">
+            {{ partial "project-thumb.html" (dict "id" .id "ratio" "ratio-4x3") }}
+          </a>
+          <div class="card-body compact">
+            <div class="card-meta-row">
+              <span class="card-meta-accent">{{ if .isTool }}Tool{{ else }}Playable{{ end }}</span>
+              <span>{{ .category }}</span>
+            </div>
+            <h3 class="card-title">
+              <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+            </h3>
+            <div class="card-actions" style="margin-top: auto; padding-top: 0.35rem;">
+              <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }} class="font-mono" style="font-size: 0.75rem;">{{ if .isTool }}Open Tool &rarr;{{ else }}Play Game &rarr;{{ end }}</a>
+            </div>
+          </div>
+        </article>
+        {{- end -}}
+      {{ end }}
+    </div>
+
+    <div class="more-row">
+      <span class="more-label">More playable games:</span>
+      {{ range $id := $moreIds }}
+        {{- with index $allProjects $id -}}
+        <a href="{{ .url }}" class="pill">{{ .name }}{{ with .category }} ({{ . }}){{ end }}</a>
+        {{- end -}}
+      {{ end }}
+    </div>
+  </section>
+
+  {{/* 3. Optional Photography Showcase Strip (auto-activates once data/photos.json has entries) */}}
+  {{ if gt (len $photos) 0 }}
+  <section aria-labelledby="home-photo-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Selected Frames</span>
+        <h2 id="home-photo-heading" class="sec-title editorial">From the Film &amp; Landscape Archive</h2>
+      </div>
+      <div class="sec-links">
+        <a href="/photography/">Open Showcase ({{ len $photos }}) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="photo-grid">
+      {{ range first 3 $photos }}
+      {{- $isWide := or (eq .aspect "3:2") (eq .aspect "16:9") -}}
+      <figure class="photo-item{{ if $isWide }} span-2{{ end }}">
+        <div class="photo-shield {{ if $isWide }}photo-ratio-3x2{{ else }}photo-ratio-1x1{{ end }}"
+             data-lightbox-photo
+             data-src="{{ .image | relURL }}"
+             data-title="{{ .title }}{{ with .year }} ({{ . }}){{ end }}"
+             data-meta="{{ with .camera }}{{ . }} · {{ end }}{{ .format }}{{ with .location }} · {{ . }}{{ end }}">
+          <img src="{{ .image | relURL }}" alt="{{ .title }}" loading="lazy" decoding="async" />
+          <div class="photo-glass" title="Click to inspect frame"></div>
+          <span class="photo-wm-corner" aria-hidden="true">&copy; B. Surmanski</span>
+        </div>
+        <figcaption class="photo-cap">
+          <strong>{{ .title }}</strong>
+          <span>{{ .format }}{{ with .year }} &middot; {{ . }}{{ end }}</span>
+        </figcaption>
+      </figure>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* 4. Monograph "Recently Beaten" Section (Stats Strip + 4-Up Box Art Shelf) */}}
+  {{ if $recentGames }}
+  <section aria-labelledby="home-beaten-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Completion Archive</span>
+        <h2 id="home-beaten-heading" class="sec-title editorial">Recently Beaten</h2>
+      </div>
+      <div class="sec-links">
+        <a href="/games/">Full Game Log ({{ len $games }}) &rarr;</a>
+      </div>
+    </div>
+
+    {{ partial "game-stats-strip.html" . }}
+
+    <div class="recent-grid">
+      {{ range $item := $recentGames }}
+        {{- $g := $item.game -}}
+        <a href="/games/" class="beaten-card-link">
+          <article class="card" style="width: 100%;">
+            <div class="beaten-boxart">
+              {{ if $g.image }}
+                <img src="{{ $g.image | relURL }}" alt="{{ $g.title }} Box Art" loading="lazy" decoding="async" />
+              {{ else }}
+                <span class="font-mono" style="font-size:0.75rem;color:var(--muted);">[No Box Art]</span>
+              {{ end }}
+            </div>
+            <div class="beaten-body">
+              <h3 class="beaten-title">{{ $g.title }}</h3>
+              <div class="beaten-foot">
+                <span class="beaten-rating">
+                  {{ if gt ($g.rating | default 0) 0 }}
+                    {{- $r := float $g.rating -}}
+                    &#9733; {{ if eq $r (math.Floor $r) }}{{ int $r }}{{ else }}{{ $r }}{{ end }}/10
+                  {{ else }}
+                    <span class="game-unrated">Unrated</span>
+                  {{ end }}
+                </span>
+                <span class="beaten-sys">{{ $g.system }}</span>
+              </div>
+            </div>
+          </article>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* 5. Monograph Ruled Chronological Writing Index */}}
+  <section aria-labelledby="home-writing-heading">
+    <div class="sec-head">
+      <div>
+        <span class="sec-eyebrow">Archive</span>
+        <h2 id="home-writing-heading" class="sec-title editorial">Writing</h2>
+      </div>
+      <div class="sec-links">
+        <a href="/photography/">Photography</a>
+        <a href="/tech/">Tech</a>
+      </div>
+    </div>
+
+    <ul class="writing-list">
+      {{ range $posts }}
+      <li class="writing-row">
+        <time class="writing-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01" }}</time>
+        <a class="writing-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="writing-sec">{{ .Section | title }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+
 </div>
 {{ end }}
