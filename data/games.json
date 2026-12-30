@@ -44,8 +44,8 @@
         "image": "images/games/harry-potter-and-the-sorcerers-stone.jpg"
     },
     {
-        "title": "Pajama Sam",
-        "system": "PC / Steam Deck",
+        "title": "Pajama Sam: There's No Need to Hide When It's Dark Outside",
+        "system": "PC",
         "completionType": "",
         "date": "1/21/2024",
         "timeToBeat": "2:00",
@@ -341,7 +341,7 @@
         "image": "images/games/super-mario-world.jpg"
     },
     {
-        "title": "Mario and Luigi Superstar Saga",
+        "title": "Mario & Luigi: Superstar Saga",
         "system": "GBA",
         "completionType": "",
         "date": "9/23/2024",
@@ -429,7 +429,7 @@
         "image": "images/games/super-mario-bros.jpg"
     },
     {
-        "title": "Mario and Luigi: Dream Team",
+        "title": "Mario & Luigi: Dream Team",
         "system": "3DS",
         "completionType": "",
         "date": "11/24/24",
@@ -473,7 +473,7 @@
         "image": "images/games/zelda-ii-the-adventure-of-link.jpg"
     },
     {
-        "title": "Mario Picross",
+        "title": "Mario's Picross",
         "system": "GB",
         "completionType": "all puzzles (exl time trial)",
         "date": "12/21/24",
@@ -517,7 +517,7 @@
         "image": "images/games/final-fantasy-vi.jpg"
     },
     {
-        "title": "Super Mario Bros 3",
+        "title": "Super Mario Bros. 3",
         "system": "NES",
         "completionType": "double whistle",
         "date": "2/1/25",
@@ -715,7 +715,7 @@
         "image": "images/games/snatcher.png"
     },
     {
-        "title": "Pokemon Pinball R&S",
+        "title": "Pokemon Pinball: Ruby and Sapphire",
         "system": "GBA",
         "completionType": "catch legendaries",
         "date": "5/27/25",
@@ -737,7 +737,7 @@
         "image": "images/games/mario-kart-world.jpg"
     },
     {
-        "title": "Switch 2 Welcome Tour",
+        "title": "Nintendo Switch 2 Welcome Tour",
         "system": "Switch 2",
         "completionType": "all stamps and quizzes (missing a few challenge medals)",
         "date": "6/15/25",
@@ -781,7 +781,7 @@
         "image": "images/games/donkey-kong-bananza.jpg"
     },
     {
-        "title": "Kirby Canvas Curse",
+        "title": "Kirby: Canvas Curse",
         "system": "DS",
         "completionType": "story",
         "date": "8/12/25",
@@ -792,7 +792,7 @@
         "image": "images/games/kirby-canvas-curse.jpg"
     },
     {
-        "title": "Mario and Luigi: Bowsers Inside Story",
+        "title": "Mario & Luigi: Bowsers Inside Story",
         "system": "DS",
         "completionType": "",
         "date": "8/15/25",
@@ -825,7 +825,7 @@
         "image": "images/games/metroid-prime-2-echos.jpg"
     },
     {
-        "title": "Super Mario Bros 2 (USA)",
+        "title": "Super Mario Bros. 2 (USA)",
         "system": "NES",
         "completionType": "",
         "date": "",
@@ -837,7 +837,7 @@
     },
     {
         "title": "Super Mario Galaxy 2",
-        "system": "Switch 2",
+        "system": "Switch",
         "completionType": "70 star",
         "date": "12/10/25",
         "timeToBeat": "8:55",
@@ -859,7 +859,7 @@
     },
     {
         "title": "Super Mario Galaxy",
-        "system": "Switch 2",
+        "system": "Switch",
         "completionType": "70 star",
         "date": "12/20/25",
         "timeToBeat": "",
@@ -880,7 +880,7 @@
         "image": "images/games/wario-world.jpg"
     },
     {
-        "title": "Kirby Pinball Land",
+        "title": "Kirby's Pinball Land",
         "system": "GB",
         "completionType": "",
         "date": "01/08/26",
@@ -902,7 +902,7 @@
         "image": "images/games/the-great-waldo-search.jpg"
     },
     {
-        "title": "Sesame Street Elmos Adventure in Grouchland",
+        "title": "Sesame Street: Elmo in Grouchland",
         "system": "GBC",
         "completionType": "",
         "date": "1/20/26",
@@ -913,7 +913,7 @@
         "image": "images/games/sesame-street-elmos-adventure-in-grouchland.jpg"
     },
     {
-        "title": "Final Fantasy 5",
+        "title": "Final Fantasy V",
         "system": "GBA",
         "completionType": "",
         "date": "2/18",
@@ -935,7 +935,7 @@
         "image": "images/games/marios-time-machine.jpg"
     },
     {
-        "title": "Super Mario Bros 3 (Super Mario Advanced 4)",
+        "title": "Super Mario Advanced 4 - Super Mario Bros. 3",
         "system": "GBA",
         "completionType": "double whistle",
         "date": "3/3/26",
@@ -946,7 +946,7 @@
         "image": "images/games/super-mario-bros-3-super-mario-advanced-4.jpg"
     },
     {
-        "title": "Super Mario World (Super Mario Advanced 2)",
+        "title": "Super Mario Advanced 2 - Super Mario World",
         "system": "GBA",
         "completionType": "",
         "date": "3/3/26",
@@ -990,7 +990,7 @@
         "image": "images/games/marios-early-years-fun-with-letters.jpg"
     },
     {
-        "title": "Super Mario Bros 2 (Super Mario Advanced)",
+        "title": "Super Mario Advanced - Super Mario Bros. 2",
         "system": "GBA",
         "completionType": "",
         "date": "3/26/26",
@@ -1067,7 +1067,7 @@
         "image": "images/games/advance-wars-2-black-hole-rising.jpg"
     },
     {
-        "title": "Banjo Kazooie Gruntys Revenge",
+        "title": "Banjo Kazooie: Grunty's Revenge",
         "system": "GBA",
         "completionType": "100%",
         "date": "5/7/26",
@@ -1089,7 +1089,7 @@
         "image": "images/games/advance-wars.jpg"
     },
     {
-        "title": "Kirby Nightmare in Dreamland",
+        "title": "Kirby: Nightmare in Dreamland",
         "system": "GBA",
         "completionType": "",
         "date": "5/22/26",
@@ -1109,5 +1109,38 @@
         "rating": 7.0,
         "notes": "Fine arcade game, but not as good as the original Donkey Kong, and the jump physics are still kind of wacky without air control",
         "image": "images/games/donkey-kong-jr.jpg"
+    },
+    {
+        "title": "Bowser's Fury",
+        "system": "Switch",
+        "completionType": "100 Cat-Shines",
+        "date": "10/16/26",
+        "timeToBeat": "",
+        "cheats": false,
+        "rating": 8.0,
+        "notes": "It felt quick, but still a satisfying new take on 3D Mario",
+        "image": "images/games/bowsers-fury.jpg"
+    },
+    {
+        "title": "Super Mario 3D World",
+        "system": "Switch",
+        "completionType": "",
+        "date": "10/26/26",
+        "timeToBeat": "",
+        "cheats": false,
+        "rating": 8.0,
+        "notes": "This one grew on me. Ian really liked it, so we played through it. It's a 3D Mario game designed like a 2D Mario game.",
+        "image": "images/games/super-mario-3d-world.jpg"
+    },
+    {
+        "title": "The Legend of Zelda: Ocarina of Time (Remake)",
+        "system": "Switch 2",
+        "completionType": "",
+        "date": "11/15/26",
+        "timeToBeat": "20:00",
+        "cheats": false,
+        "rating": 10.0,
+        "notes": "They did an excellent job with this. They took a beloved (but outdated and a bit clunky) classic, and modernized it. Every change is faithful to the original, yet better than the original in almost every way.",
+        "image": "images/games/the-legend-of-zelda-ocarina-of-time-remake.jpg"
     }
 ]
